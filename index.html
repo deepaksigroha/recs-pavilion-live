@@ -263,12 +263,12 @@ async function showMatch(id) {
     ${["A", "B"].map(k => `<div class="side"><span>${esc(side(m, k).name)}</span><b>${esc(sideScore(m, k) || "Yet to bat")}</b></div>`).join("")}
     ${line ? `<div class="gold">${esc(line)}</div>` : ""}
     ${!live && m.pom ? `<div>Player of the Match: <b>${esc(name(m, m.pom))}</b></div>` : ""}
-    ${live ? `<div class="refresh">Updates every few seconds</div>` : ""}</div>
+    ${live ? `<div class="refresh">Updates every 15 seconds</div>` : ""}</div>
     <div class="tabs">${["live", "scorecard", "info"].map(t => `<button class="${tab === t ? "on" : ""}" onclick="setTab('${t}')">${t.toUpperCase()}</button>`).join("")}</div>`;
   if (tab === "live") h += liveTab(m); else if (tab === "scorecard") h += scorecardTab(m); else h += infoTab(m);
   app.innerHTML = h;
   document.title = `${m.title} · RECS Pavilion`;
-  schedule(() => showMatch(id), live ? 5000 : 60000);
+  schedule(() => showMatch(id), live ? 15000 : 120000);
 }
 window.setTab = t => { tab = t; route(); };
 window.openInnings = i => { openInn = openInn === i ? -1 : i; route(); };
