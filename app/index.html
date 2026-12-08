@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download RECS Pavilion</title><meta name="theme-color" content="#06402B">
+<style>
+body{margin:0;font-family:Roboto,system-ui,sans-serif;background:linear-gradient(160deg,#06402B,#00875A);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.box{padding:28px;max-width:420px}h1{margin:12px 0 2px;font-size:32px}h1 span{color:#FFB300}.tag{color:#FFB300;font-weight:600}
+a.btn{display:inline-block;margin:22px 0 10px;background:#FFB300;color:#000;font-weight:800;padding:14px 28px;border-radius:30px;text-decoration:none;font-size:18px}
+.small{font-size:13px;opacity:.85;line-height:1.5}a{color:#fff}
+</style></head><body><div class="box">
+<svg width="110" height="110" viewBox="0 0 108 108"><circle cx="54" cy="54" r="52" fill="#fff"/><circle cx="54" cy="54" r="46" fill="#00875A"/><path d="M54,22 L54,31" stroke="#fff" stroke-width="1.6"/><path d="M54,22 L62,24.5 L54,27 Z" fill="#FFB300"/><path d="M28,46 L54,31 L80,46 L76,46 L54,34.5 L32,46 Z" fill="#fff"/><rect x="31" y="46" width="46" height="3" fill="#fff"/><rect x="43" y="55" width="4.4" height="24" fill="#fff"/><rect x="51.8" y="55" width="4.4" height="24" fill="#fff"/><rect x="60.6" y="55" width="4.4" height="24" fill="#fff"/><rect x="42.5" y="52" width="10.5" height="2.4" fill="#FFB300"/><rect x="55" y="52" width="10.5" height="2.4" fill="#FFB300"/><circle cx="75" cy="72" r="8.5" fill="#E53935"/></svg>
+<h1>RECS <span>Pavilion</span></h1><div class="tag">The home of REC cricket</div>
+<a class="btn" href="RECS-Pavilion.apk" id="dl">Download for Android</a>
+<div class="small" id="ver"></div>
+<p class="small">Open the downloaded file to install. If Android asks, allow "Install unknown apps" for your browser.<br>Already installed? The app checks for updates by itself.</p>
+<p class="small"><a href="../">Watch live scores without the app →</a></p>
+<p class="small">Developed by Deepak Sigroha · Team S.G.C.A.<br>Rajkiya Engineering College Sonbhadra</p>
+</div><script>fetch('version.json?t='+Date.now()).then(r=>r.json()).then(j=>{document.getElementById('ver').textContent='Version '+j.versionName+' (build '+j.versionCode+')'}).catch(()=>{});</script></body></html>
