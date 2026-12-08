@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECS Pavilion · Stream overlay</title>
+<style>
+  html,body{margin:0;background:transparent;font-family:Roboto,system-ui,sans-serif;overflow:hidden}
+  .bar{position:fixed;left:2vw;right:2vw;bottom:2vh;display:flex;align-items:stretch;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.45);font-size:2.1vw;color:#fff}
+  .brand{background:#06402B;display:flex;align-items:center;gap:.6vw;padding:0 1.2vw;font-weight:900}
+  .brand span{color:#FFB300}
+  .score{background:linear-gradient(90deg,#00875A,#06402B);padding:.6vw 1.4vw;display:flex;flex-direction:column;justify-content:center;min-width:22vw}
+  .score .t{font-weight:900;font-size:2.8vw} .score .s{font-size:1.4vw;opacity:.9}
+  .mid{background:rgba(6,40,30,.92);flex:1;padding:.5vw 1.4vw;display:flex;flex-direction:column;justify-content:center;gap:.2vw}
+  .row{display:flex;justify-content:space-between;gap:2vw}
+  .bat b{color:#FFB300}
+  .need{background:#FFB300;color:#000;font-weight:800;padding:0 1.4vw;display:flex;align-items:center;max-width:26vw;font-size:1.6vw}
+  .balls{display:flex;gap:.35vw}
+  .ball{min-width:1.9vw;height:1.9vw;border-radius:1vw;background:#e0e6e3;color:#000;font-size:1.1vw;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 .3vw}
+  .b4{background:#1E88E5;color:#fff}.b6{background:#8E24AA;color:#fff}.w{background:#E53935;color:#fff}.x{background:#FFE0B2}
+</style></head><body><div class="bar" id="bar" style="display:none"></div>
+<script>
+const PROJECT = "recs-pavilion";
+const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+
+/* ---------- Firestore REST value decoding ---------- */
+function val(v) {
+  if (v == null) return null;
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return v.doubleValue;
+  if ("booleanValue" in v) return v.booleanValue;
+  if ("nullValue" in v) return null;
+  if ("timestampValue" in v) return v.timestampValue;
+  if ("arrayValue" in v) return (v.arrayValue.values || []).map(val);
+  if ("mapValue" in v) return obj(v.mapValue.fields || {});
+  return null;
+}
+function obj(f) { const o = {}; for (const k in f) o[k] = val(f[k]); return o; }
+function doc(d) { const o = obj(d.fields || {}); o.id = d.name.split("/").pop(); return o; }
+
+async function listMatches() {
+  const r = await fetch(`${BASE}:runQuery`, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "matches" }], orderBy: [{ field: { fieldPath: "date" }, direction: "DESCENDING" }], limit: 40 } }) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return (await r.json()).filter(x => x.document).map(x => doc(x.document));
+}
+async function getMatch(id) {
+  const r = await fetch(`${BASE}/matches/${encodeURIComponent(id)}`);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return doc(await r.json());
+}
+let seriesNames = {};
+async function loadSeries() {
+  try {
+    const r = await fetch(`${BASE}/series?pageSize=100&mask.fieldPaths=name`);
+    const j = await r.json(); (j.documents || []).forEach(d => { const o = doc(d); seriesNames[o.id] = o.name; });
+  } catch (e) {}
+}
+
+/* ---------- Scoring logic (same rules as the app) ---------- */
+const W = { BOWLED:"bowled", CAUGHT:"caught", LBW:"lbw", RUN_OUT:"run out", STUMPED:"stumped", HIT_WICKET:"hit wicket", OBSTRUCT:"obstructing", HIT_TWICE:"hit the ball twice", RETIRED_OUT:"retired out" };
+const bowlerGets = w => [W.BOWLED, W.CAUGHT, W.LBW, W.STUMPED, W.HIT_WICKET].includes(w);
+const n = x => Number(x || 0);
+const isLegal = b => b.kind === "ball" && b.x !== "wd" && b.x !== "nb";
+function eventRuns(b) {
+  if (b.kind === "ball") return n(b.r) + n(b.pen) + (b.x === "wd" || b.x === "nb" ? 1 + n(b.xr) : (b.x === "b" || b.x === "lb") ? n(b.xr) : 0);
+  if (b.kind === "penalty") return n(b.pen);
+  return 0;
+}
+function bowlerRuns(b) { return b.x === "wd" ? 1 + n(b.xr) : b.x === "nb" ? 1 + n(b.r) + n(b.xr) : (b.x === "b" || b.x === "lb") ? 0 : n(b.r); }
+function ballLabel(b) {
+  const w = b.w ? "W" : "";
+  switch (b.x) {
+    case "wd": return n(b.xr) > 0 ? `${b.xr}wd${w}` : `wd${w}`;
+    case "nb": return `${n(b.r) + n(b.xr) > 0 ? n(b.r) + n(b.xr) : ""}nb${w}`;
+    case "b": return `${b.xr}b${w}`;
+    case "lb": return `${b.xr}lb${w}`;
+    default: return w ? (n(b.r) > 0 ? `${b.r}W` : "W") : String(n(b.r));
+  }
+}
+const oversStr = l => l % 6 === 0 ? String(l / 6) : `${Math.floor(l / 6)}.${l % 6}`;
+const oversFull = l => `${Math.floor(l / 6)}.${l % 6}`;
+const rate = (r, b) => b ? (r * 6 / b) : 0;
+const f2 = x => x.toFixed(2);
+const name = (m, id) => (m.names || {})[id] || "Unknown";
+const side = (m, k) => k === "A" ? m.sideA : m.sideB;
+
+function dismissal(m, b) {
+  const bw = name(m, b.b), f = name(m, b.f);
+  switch (b.w) {
+    case W.BOWLED: return `b ${bw}`;
+    case W.CAUGHT: return b.f === b.b ? `c & b ${bw}` : !b.f ? `c ? b ${bw}` : `c ${f} b ${bw}`;
+    case W.LBW: return `lbw b ${bw}`;
+    case W.RUN_OUT: return b.f ? `run out (${f})` : "run out";
+    case W.STUMPED: return `st ${f} b ${bw}`;
+    case W.HIT_WICKET: return `hit wicket b ${bw}`;
+    case W.OBSTRUCT: return "obstructing the field";
+    case W.HIT_TWICE: return "hit the ball twice";
+    case W.RETIRED_OUT: return "retired out";
+    default: return b.w;
+  }
+}
+
+function summarize(m, inn) {
+  const balls = inn.balls || [];
+  const bat = new Map(), bowl = new Map(), fow = [], parts = [], overs = [];
+  const ex = { wd:0, nb:0, b:0, lb:0, pen:0 };
+  let total = 0, wkts = 0, legal = 0;
+  const batter = id => { if (!id) return null; if (!bat.has(id)) bat.set(id, { id, runs:0, balls:0, fours:0, sixes:0, out:false, how:"not out", retired:false }); return bat.get(id); };
+  const bowler = id => { if (!bowl.has(id)) bowl.set(id, { id, legal:0, runs:0, wkts:0, maidens:0, wides:0, noBalls:0, dots:0 }); return bowl.get(id); };
+  const newPart = (a, b) => parts.push({ a, b, runs:0, balls:0, unbroken:true });
+  const first = balls[0]; const s0 = first ? first.s : inn.striker, ns0 = first ? first.ns : inn.nonStriker;
+  batter(s0); batter(ns0); if (s0) newPart(s0, ns0);
+  for (const b of balls) {
+    if (b.kind === "penalty") { total += n(b.pen); ex.pen += n(b.pen); continue; }
+    if (b.kind === "retire") {
+      if (b.w === W.RETIRED_OUT) { wkts++; const l = bat.get(b.out); if (l) { l.out = true; l.how = "retired out"; } fow.push({ score: total, wkt: wkts, player: b.out, overs: oversStr(legal) }); }
+      else { const l = bat.get(b.out); if (l) { l.retired = true; l.how = "retired hurt"; } }
+      if (parts.length) parts[parts.length - 1].unbroken = false;
+      if (b.nb) { batter(b.nb); newPart(b.out === b.s ? b.ns : b.s, b.nb); }
+      continue;
+    }
+    if (b.kind !== "ball") continue;
+    const st = batter(b.s); const runs = eventRuns(b); total += runs;
+    if (b.x === "wd") ex.wd += 1 + n(b.xr); else if (b.x === "nb") ex.nb += 1 + n(b.xr); else if (b.x === "b") ex.b += n(b.xr); else if (b.x === "lb") ex.lb += n(b.xr);
+    ex.pen += n(b.pen);
+    if (st) { st.runs += n(b.r); if (b.x !== "wd") st.balls++; if (n(b.r) === 4 && !n(b.ot)) st.fours++; if (n(b.r) === 6 && !n(b.ot)) st.sixes++; }
+    if (b.b) { const bl = bowler(b.b); bl.runs += bowlerRuns(b); if (b.x === "wd") bl.wides++; if (b.x === "nb") bl.noBalls++; if (isLegal(b)) { bl.legal++; if (bowlerRuns(b) === 0) bl.dots++; } }
+    const oi = Math.floor(legal / 6); while (overs.length <= oi) overs.push({ bowler: b.b, runs:0, legal:0, balls:[], total:0 });
+    const ov = overs[oi]; ov.runs += bowlerRuns(b); ov.total += runs; ov.balls.push(ballLabel(b));
+    if (isLegal(b)) { legal++; ov.legal++; }
+    const p = parts[parts.length - 1]; if (p) { p.runs += runs; if (b.x !== "wd") p.balls++; }
+    if (b.w) {
+      wkts++;
+      const l = bat.get(b.out); if (l) { l.out = true; l.how = dismissal(m, b); }
+      if (bowlerGets(b.w) && b.b) bowler(b.b).wkts++;
+      fow.push({ score: total, wkt: wkts, player: b.out, overs: oversStr(legal) });
+      if (p) p.unbroken = false;
+      const surv = b.out === b.s ? b.ns : b.s;
+      if (b.nb) { batter(b.nb); newPart(surv, b.nb); } else if (surv) newPart(surv, "");
+    }
+  }
+  overs.filter(o => o.legal === 6 && o.runs === 0 && o.bowler).forEach(o => { const b = bowl.get(o.bowler); if (b) b.maidens++; });
+  return { total, wkts, legal, ex, bat: [...bat.values()], bowl: [...bowl.values()], fow, parts: parts.filter(p => p.balls > 0 || p.runs > 0 || p.unbroken), overs };
+}
+
+function sideScore(m, k) {
+  const inns = (m.innings || []).filter(i => i.batting === k && !i.superOver);
+  if (!inns.length) return "";
+  return inns.map(i => { const s = summarize(m, i); return `${s.total}/${s.wkts} (${oversStr(s.legal)})`; }).join(" & ");
+}
+function situation(m) {
+  const inn = (m.innings || []).slice(-1)[0]; if (!inn) return "";
+  const s = summarize(m, inn);
+  if (n(inn.target) > 0) {
+    const need = inn.target - s.total, left = inn.overs * 6 - s.legal;
+    if (need > 0) return `${side(m, inn.batting).name} need ${need} run${need === 1 ? "" : "s"} from ${left} ball${left === 1 ? "" : "s"}`;
+  }
+  if (m.tossWinner) return `${side(m, m.tossWinner).name} won the toss and chose to ${m.tossDecision === "bat" ? "bat" : "bowl"}`;
+  return "";
+}
+function freeHitNext(m, inn) {
+  if (m.freeHit === false) return false;
+  let on = false; for (const b of inn.balls || []) { if (b.kind !== "ball") continue; on = b.x === "nb" ? true : b.x === "wd" ? on : false; } return on;
+}
+
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+function bc(l){ if (l.includes("W")) return "w"; if (l==="4") return "b4"; if (l==="6") return "b6"; if (/wd|nb|b|lb/.test(l)) return "x"; return ""; }
+const id = (location.search.match(/m=([^&]+)/) || location.hash.match(/m=([^&]+)/) || [])[1];
+async function tick(){
+  try {
+    const m = await getMatch(decodeURIComponent(id)); const inn = (m.innings||[]).slice(-1)[0]; const bar = document.getElementById("bar");
+    if (!inn) { bar.style.display = "none"; return; }
+    const s = summarize(m, inn); const sd = side(m, inn.batting);
+    const short = x => (x.name || "").split(/\s+/).length > 1 ? x.name.split(/\s+/).map(w => w[0]).join("").toUpperCase().slice(0,4) : x.name.slice(0,4).toUpperCase();
+    const bats = [inn.striker, inn.nonStriker].filter(Boolean).map(pid => { const b = s.bat.find(x => x.id === pid) || {runs:0,balls:0}; return `<span class="bat">${esc(name(m,pid))}${pid===inn.striker?"*":""} <b>${b.runs}</b> (${b.balls})</span>`; }).join("");
+    const bid = inn.bowler || (inn.balls||[]).filter(b => b.kind === "ball").slice(-1)[0]?.b; const bl = s.bowl.find(x => x.id === bid);
+    const ov = s.overs.slice(-1)[0];
+    let need = m.status === "live" ? (n(inn.target) > 0 ? situation(m) : `CRR ${f2(rate(s.total, s.legal))}`) : (m.result || "");
+    bar.innerHTML = `<div class="brand">RECS<span>Pavilion</span></div>
+      <div class="score"><div class="t">${esc(short(sd))} ${s.total}-${s.wkts}</div><div class="s">${oversFull(s.legal)} / ${inn.overs} ov${inn.superOver?" · Super Over":""}</div></div>
+      <div class="mid"><div class="row">${bats}</div><div class="row"><span>${bl ? esc(name(m,bl.id)) + " " + bl.wkts + "-" + bl.runs + " (" + oversStr(bl.legal) + ")" : ""}</span><span class="balls">${ov ? ov.balls.map(l => `<span class="ball ${bc(l)}">${esc(l==="0"?"•":l)}</span>`).join("") : ""}</span></div></div>
+      ${need ? `<div class="need">${esc(need)}</div>` : ""}`;
+    bar.style.display = "flex";
+  } catch (e) {}
+}
+if (id) { tick(); setInterval(tick, 3000); }
+</script></body></html>

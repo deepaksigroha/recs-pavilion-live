@@ -346,6 +346,7 @@ function infoTab(m) {
     ["Overs", m.overs], ["Toss", m.tossWinner ? `${side(m, m.tossWinner).name}, chose to ${m.tossDecision === "bat" ? "bat" : "bowl"}` : ""],
     ["Umpires", [m.umpire1, m.umpire2].filter(Boolean).join(", ")], ["Third umpire", m.thirdUmpire], ["Scorer", m.scorerName]].filter(r => r[1]);
   let h = `<div class="tbl"><table>${rows.map(r => `<tr><td style="color:var(--muted)">${r[0]}</td><td style="text-align:left">${esc(r[1])}</td></tr>`).join("")}</table></div>`;
+  if (m.albumUrl && /^https:\/\//.test(m.albumUrl)) h += `<a class="card" style="text-align:center;font-weight:700;background:#FFB300" href="${esc(m.albumUrl)}" target="_blank" rel="noopener">📷 Match photos</a>`;
   ["A", "B"].forEach(k => { const sd = side(m, k); h += `<div class="section">${esc(sd.name)} squad</div><div class="card">${(sd.players || []).map(id => esc(name(m, id)) + (sd.captain === id ? " (c)" : "") + (sd.keeper === id ? " (wk)" : "")).join(", ")}</div>`; });
   return h;
 }
