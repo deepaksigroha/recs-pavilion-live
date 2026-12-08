@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECS Pavilion · Live Scores</title>
+<meta name="description" content="Live cricket scores from Rajkiya Engineering College Sonbhadra">
+<meta name="theme-color" content="#06402B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Ccircle cx='54' cy='54' r='54' fill='%2300875A'/%3E%3Crect x='43' y='40' width='5' height='34' fill='%23fff'/%3E%3Crect x='52' y='40' width='5' height='34' fill='%23fff'/%3E%3Crect x='61' y='40' width='5' height='34' fill='%23fff'/%3E%3Ccircle cx='76' cy='70' r='9' fill='%23E53935'/%3E%3C/svg%3E">
+<style>
+  :root { --pitch:#00875A; --dark:#06402B; --gold:#FFB300; --red:#E53935; --blue:#1565C0; --bg:#F3F5F4; --card:#fff; --muted:#5f6b66; --line:#e3e8e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:#17211c; }
+  a { color:inherit; text-decoration:none; }
+  header { background:var(--pitch); color:#fff; padding:10px 16px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:5; }
+  header .word { font-size:24px; font-weight:900; } header .word span { color:var(--gold); font-weight:700; }
+  header .sub { margin-left:auto; font-size:12px; opacity:.85; text-align:right; }
+  main { max-width:760px; margin:0 auto; padding:0 0 40px; }
+  .hero { background:linear-gradient(120deg,var(--dark),var(--pitch)); color:#fff; padding:14px 16px; }
+  .hero h1 { margin:0; font-size:17px; font-weight:600; opacity:.95; }
+  .section { padding:12px 16px 4px; font-weight:700; color:var(--muted); font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
+  .card { background:var(--card); margin:8px 12px; border-radius:14px; padding:12px 14px; box-shadow:0 1px 3px rgba(0,0,0,.08); display:block; }
+  .meta { font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .tag { font-size:11px; font-weight:700; padding:2px 7px; border-radius:6px; color:#fff; }
+  .live { background:var(--red); animation:pulse 1.4s infinite; } .test { background:#7B1FA2; } .done { background:#607d8b; }
+  @keyframes pulse { 50% { opacity:.55; } }
+  .row { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:16px; }
+  .row b { font-size:17px; }
+  .res { margin-top:6px; font-size:13px; color:var(--pitch); font-weight:600; }
+  .res.live-line { color:#b26a00; }
+  .empty { text-align:center; color:var(--muted); padding:40px 20px; }
+  .mh { background:linear-gradient(120deg,var(--dark),var(--pitch)); color:#fff; padding:14px 16px 16px; }
+  .mh .t { opacity:.85; font-size:13px; }
+  .mh .side { display:flex; justify-content:space-between; font-size:17px; margin-top:6px; }
+  .mh .side b { font-size:20px; }
+  .mh .gold { color:var(--gold); font-weight:600; margin-top:8px; }
+  .big { font-size:40px; font-weight:800; }
+  .tabs { display:flex; background:var(--pitch); position:sticky; top:52px; z-index:4; }
+  .tabs button { flex:1; background:none; border:0; color:rgba(255,255,255,.75); padding:12px 0; font-weight:700; font-size:14px; letter-spacing:.05em; border-bottom:3px solid transparent; cursor:pointer; }
+  .tabs button.on { color:#fff; border-bottom-color:var(--gold); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { background:#e8efeb; text-align:right; font-weight:600; color:var(--muted); padding:8px 6px; font-size:12px; }
+  th:first-child, td:first-child { text-align:left; }
+  td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; }
+  td .how { display:block; font-size:12px; color:var(--muted); }
+  td.n { color:var(--blue); font-weight:500; }
+  .tbl { background:#fff; margin:8px 0; }
+  .ih { display:flex; justify-content:space-between; padding:12px 16px; background:#fff; font-weight:700; font-size:16px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .ih.on { background:var(--pitch); color:#fff; }
+  .extra { padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); font-size:14px; display:flex; justify-content:space-between; }
+  .balls { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .ball { min-width:30px; height:30px; padding:0 6px; border-radius:15px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; background:#e0e6e3; }
+  .ball.b4 { background:#1E88E5; color:#fff; } .ball.b6 { background:#8E24AA; color:#fff; } .ball.w { background:var(--red); color:#fff; } .ball.x { background:#FFE0B2; }
+  .stats { display:flex; gap:8px; } .stat { flex:1; background:#f1f5f3; border-radius:10px; padding:8px; text-align:center; } .stat b { display:block; font-size:17px; }
+  .com { padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); display:flex; gap:12px; font-size:14px; }
+  .com .o { font-weight:700; min-width:34px; } .com.W .o, .com.W b { color:var(--red); } .com.F .o { color:#1E88E5; } .com.S .o { color:#8E24AA; }
+  .com.A { background:#f6f2e3; color:#6b5300; font-weight:500; }
+  .foot { text-align:center; color:var(--muted); font-size:12px; padding:24px 16px; }
+  .refresh { font-size:11px; color:rgba(255,255,255,.75); margin-top:6px; }
+  .back { color:#fff; font-size:22px; padding:0 6px 0 0; cursor:pointer; background:none; border:0; }
+  .app { display:block; margin:12px; padding:12px; border-radius:12px; background:#fff8e1; color:#6b5300; font-size:13px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <button class="back" id="back" style="display:none" onclick="location.hash=''">&#8592;</button>
+  <svg width="38" height="38" viewBox="0 0 108 108" aria-label="RECS Pavilion logo"><circle cx="54" cy="54" r="52" fill="#fff"/><circle cx="54" cy="54" r="46" fill="#00875A"/><path d="M54,22 L54,31" stroke="#fff" stroke-width="1.6"/><path d="M54,22 L62,24.5 L54,27 Z" fill="#FFB300"/><path d="M28,46 L54,31 L80,46 L76,46 L54,34.5 L32,46 Z" fill="#fff"/><rect x="31" y="46" width="46" height="3" fill="#fff"/><rect x="43" y="55" width="4.4" height="24" fill="#fff"/><rect x="51.8" y="55" width="4.4" height="24" fill="#fff"/><rect x="60.6" y="55" width="4.4" height="24" fill="#fff"/><rect x="42.5" y="52" width="10.5" height="2.4" fill="#FFB300"/><rect x="55" y="52" width="10.5" height="2.4" fill="#FFB300"/><circle cx="75" cy="72" r="8.5" fill="#E53935"/></svg>
+  <a href="#" class="word">RECS<span> Pavilion</span></a>
+  <div class="sub">Live scores<br>REC Sonbhadra</div>
+</header>
+<main id="app"><div class="empty">Loading scores…</div></main>
+<div class="foot">RECS Pavilion · Developed by Deepak Sigroha, President S.G.C.A.<br>Rajkiya Engineering College Sonbhadra</div>
+
+<script>
+const PROJECT = "recs-pavilion";
+const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+
+/* ---------- Firestore REST value decoding ---------- */
+function val(v) {
+  if (v == null) return null;
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return v.doubleValue;
+  if ("booleanValue" in v) return v.booleanValue;
+  if ("nullValue" in v) return null;
+  if ("timestampValue" in v) return v.timestampValue;
+  if ("arrayValue" in v) return (v.arrayValue.values || []).map(val);
+  if ("mapValue" in v) return obj(v.mapValue.fields || {});
+  return null;
+}
+function obj(f) { const o = {}; for (const k in f) o[k] = val(f[k]); return o; }
+function doc(d) { const o = obj(d.fields || {}); o.id = d.name.split("/").pop(); return o; }
+
+async function listMatches() {
+  const r = await fetch(`${BASE}:runQuery`, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "matches" }], orderBy: [{ field: { fieldPath: "date" }, direction: "DESCENDING" }], limit: 40 } }) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return (await r.json()).filter(x => x.document).map(x => doc(x.document));
+}
+async function getMatch(id) {
+  const r = await fetch(`${BASE}/matches/${encodeURIComponent(id)}`);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return doc(await r.json());
+}
+let seriesNames = {};
+async function loadSeries() {
+  try {
+    const r = await fetch(`${BASE}/series?pageSize=100&mask.fieldPaths=name`);
+    const j = await r.json(); (j.documents || []).forEach(d => { const o = doc(d); seriesNames[o.id] = o.name; });
+  } catch (e) {}
+}
+
+/* ---------- Scoring logic (same rules as the app) ---------- */
+const W = { BOWLED:"bowled", CAUGHT:"caught", LBW:"lbw", RUN_OUT:"run out", STUMPED:"stumped", HIT_WICKET:"hit wicket", OBSTRUCT:"obstructing", HIT_TWICE:"hit the ball twice", RETIRED_OUT:"retired out" };
+const bowlerGets = w => [W.BOWLED, W.CAUGHT, W.LBW, W.STUMPED, W.HIT_WICKET].includes(w);
+const n = x => Number(x || 0);
+const isLegal = b => b.kind === "ball" && b.x !== "wd" && b.x !== "nb";
+function eventRuns(b) {
+  if (b.kind === "ball") return n(b.r) + n(b.pen) + (b.x === "wd" || b.x === "nb" ? 1 + n(b.xr) : (b.x === "b" || b.x === "lb") ? n(b.xr) : 0);
+  if (b.kind === "penalty") return n(b.pen);
+  return 0;
+}
+function bowlerRuns(b) { return b.x === "wd" ? 1 + n(b.xr) : b.x === "nb" ? 1 + n(b.r) + n(b.xr) : (b.x === "b" || b.x === "lb") ? 0 : n(b.r); }
+function ballLabel(b) {
+  const w = b.w ? "W" : "";
+  switch (b.x) {
+    case "wd": return n(b.xr) > 0 ? `${b.xr}wd${w}` : `wd${w}`;
+    case "nb": return `${n(b.r) + n(b.xr) > 0 ? n(b.r) + n(b.xr) : ""}nb${w}`;
+    case "b": return `${b.xr}b${w}`;
+    case "lb": return `${b.xr}lb${w}`;
+    default: return w ? (n(b.r) > 0 ? `${b.r}W` : "W") : String(n(b.r));
+  }
+}
+const oversStr = l => l % 6 === 0 ? String(l / 6) : `${Math.floor(l / 6)}.${l % 6}`;
+const oversFull = l => `${Math.floor(l / 6)}.${l % 6}`;
+const rate = (r, b) => b ? (r * 6 / b) : 0;
+const f2 = x => x.toFixed(2);
+const name = (m, id) => (m.names || {})[id] || "Unknown";
+const side = (m, k) => k === "A" ? m.sideA : m.sideB;
+
+function dismissal(m, b) {
+  const bw = name(m, b.b), f = name(m, b.f);
+  switch (b.w) {
+    case W.BOWLED: return `b ${bw}`;
+    case W.CAUGHT: return b.f === b.b ? `c & b ${bw}` : !b.f ? `c ? b ${bw}` : `c ${f} b ${bw}`;
+    case W.LBW: return `lbw b ${bw}`;
+    case W.RUN_OUT: return b.f ? `run out (${f})` : "run out";
+    case W.STUMPED: return `st ${f} b ${bw}`;
+    case W.HIT_WICKET: return `hit wicket b ${bw}`;
+    case W.OBSTRUCT: return "obstructing the field";
+    case W.HIT_TWICE: return "hit the ball twice";
+    case W.RETIRED_OUT: return "retired out";
+    default: return b.w;
+  }
+}
+
+function summarize(m, inn) {
+  const balls = inn.balls || [];
+  const bat = new Map(), bowl = new Map(), fow = [], parts = [], overs = [];
+  const ex = { wd:0, nb:0, b:0, lb:0, pen:0 };
+  let total = 0, wkts = 0, legal = 0;
+  const batter = id => { if (!id) return null; if (!bat.has(id)) bat.set(id, { id, runs:0, balls:0, fours:0, sixes:0, out:false, how:"not out", retired:false }); return bat.get(id); };
+  const bowler = id => { if (!bowl.has(id)) bowl.set(id, { id, legal:0, runs:0, wkts:0, maidens:0, wides:0, noBalls:0, dots:0 }); return bowl.get(id); };
+  const newPart = (a, b) => parts.push({ a, b, runs:0, balls:0, unbroken:true });
+  const first = balls[0]; const s0 = first ? first.s : inn.striker, ns0 = first ? first.ns : inn.nonStriker;
+  batter(s0); batter(ns0); if (s0) newPart(s0, ns0);
+  for (const b of balls) {
+    if (b.kind === "penalty") { total += n(b.pen); ex.pen += n(b.pen); continue; }
+    if (b.kind === "retire") {
+      if (b.w === W.RETIRED_OUT) { wkts++; const l = bat.get(b.out); if (l) { l.out = true; l.how = "retired out"; } fow.push({ score: total, wkt: wkts, player: b.out, overs: oversStr(legal) }); }
+      else { const l = bat.get(b.out); if (l) { l.retired = true; l.how = "retired hurt"; } }
+      if (parts.length) parts[parts.length - 1].unbroken = false;
+      if (b.nb) { batter(b.nb); newPart(b.out === b.s ? b.ns : b.s, b.nb); }
+      continue;
+    }
+    if (b.kind !== "ball") continue;
+    const st = batter(b.s); const runs = eventRuns(b); total += runs;
+    if (b.x === "wd") ex.wd += 1 + n(b.xr); else if (b.x === "nb") ex.nb += 1 + n(b.xr); else if (b.x === "b") ex.b += n(b.xr); else if (b.x === "lb") ex.lb += n(b.xr);
+    ex.pen += n(b.pen);
+    if (st) { st.runs += n(b.r); if (b.x !== "wd") st.balls++; if (n(b.r) === 4) st.fours++; if (n(b.r) === 6) st.sixes++; }
+    if (b.b) { const bl = bowler(b.b); bl.runs += bowlerRuns(b); if (b.x === "wd") bl.wides++; if (b.x === "nb") bl.noBalls++; if (isLegal(b)) { bl.legal++; if (bowlerRuns(b) === 0) bl.dots++; } }
+    const oi = Math.floor(legal / 6); while (overs.length <= oi) overs.push({ bowler: b.b, runs:0, legal:0, balls:[], total:0 });
+    const ov = overs[oi]; ov.runs += bowlerRuns(b); ov.total += runs; ov.balls.push(ballLabel(b));
+    if (isLegal(b)) { legal++; ov.legal++; }
+    const p = parts[parts.length - 1]; if (p) { p.runs += runs; if (b.x !== "wd") p.balls++; }
+    if (b.w) {
+      wkts++;
+      const l = bat.get(b.out); if (l) { l.out = true; l.how = dismissal(m, b); }
+      if (bowlerGets(b.w) && b.b) bowler(b.b).wkts++;
+      fow.push({ score: total, wkt: wkts, player: b.out, overs: oversStr(legal) });
+      if (p) p.unbroken = false;
+      const surv = b.out === b.s ? b.ns : b.s;
+      if (b.nb) { batter(b.nb); newPart(surv, b.nb); } else if (surv) newPart(surv, "");
+    }
+  }
+  overs.filter(o => o.legal === 6 && o.runs === 0 && o.bowler).forEach(o => { const b = bowl.get(o.bowler); if (b) b.maidens++; });
+  return { total, wkts, legal, ex, bat: [...bat.values()], bowl: [...bowl.values()], fow, parts: parts.filter(p => p.balls > 0 || p.runs > 0 || p.unbroken), overs };
+}
+
+function sideScore(m, k) {
+  const inns = (m.innings || []).filter(i => i.batting === k && !i.superOver);
+  if (!inns.length) return "";
+  return inns.map(i => { const s = summarize(m, i); return `${s.total}/${s.wkts} (${oversStr(s.legal)})`; }).join(" & ");
+}
+function situation(m) {
+  const inn = (m.innings || []).slice(-1)[0]; if (!inn) return "";
+  const s = summarize(m, inn);
+  if (n(inn.target) > 0) {
+    const need = inn.target - s.total, left = inn.overs * 6 - s.legal;
+    if (need > 0) return `${side(m, inn.batting).name} need ${need} run${need === 1 ? "" : "s"} from ${left} ball${left === 1 ? "" : "s"}`;
+  }
+  if (m.tossWinner) return `${side(m, m.tossWinner).name} won the toss and chose to ${m.tossDecision === "bat" ? "bat" : "bowl"}`;
+  return "";
+}
+function freeHitNext(m, inn) {
+  if (m.freeHit === false) return false;
+  let on = false; for (const b of inn.balls || []) { if (b.kind !== "ball") continue; on = b.x === "nb" ? true : b.x === "wd" ? on : false; } return on;
+}
+
+/* ---------- Rendering ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const app = document.getElementById("app");
+const dateStr = ms => ms ? new Date(ms).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" }) : "";
+function ballClass(l) { if (l.includes("W")) return "w"; if (l === "4") return "b4"; if (l === "6") return "b6"; if (/wd|nb|b|lb/.test(l)) return "x"; return ""; }
+const ballHtml = l => `<span class="ball ${ballClass(l)}">${esc(l === "0" ? "•" : l)}</span>`;
+
+function matchCard(m) {
+  const live = m.status === "live";
+  const tag = live ? `<span class="tag live">LIVE</span>` : m.status === "abandoned" ? `<span class="tag done">ABANDONED</span>` : "";
+  const meta = [seriesNames[m.seriesId], m.stage, !m.seriesId ? m.type : null, dateStr(m.date)].filter(Boolean).map(esc).join(" · ");
+  const line = live ? situation(m) : m.result;
+  return `<a class="card" href="#m=${encodeURIComponent(m.id)}">
+    <div class="meta">${tag}${m.test ? '<span class="tag test">TEST</span>' : ""}<span>${meta}</span></div>
+    ${["A", "B"].map(k => `<div class="row"><span>${esc(side(m, k).name)}</span><b>${esc(sideScore(m, k) || "Yet to bat")}</b></div>`).join("")}
+    ${line ? `<div class="res ${live ? "live-line" : ""}">${esc(line)}</div>` : ""}
+  </a>`;
+}
+
+let timer = null;
+async function showList() {
+  document.getElementById("back").style.display = "none";
+  try {
+    const ms = await listMatches();
+    const live = ms.filter(m => m.status === "live"), done = ms.filter(m => m.status !== "live");
+    app.innerHTML = `<div class="hero"><h1>Rajkiya Engineering College Sonbhadra</h1><div class="refresh">Updates automatically · no login needed</div></div>
+      <div class="section">Live now</div>${live.length ? live.map(matchCard).join("") : '<div class="card meta">No match is live right now.</div>'}
+      <div class="section">Recent results</div>${done.length ? done.map(matchCard).join("") : '<div class="card meta">No results yet.</div>'}`;
+  } catch (e) { app.innerHTML = `<div class="empty">Could not load scores. Check your internet and refresh.<br><small>${esc(e.message)}</small></div>`; }
+  schedule(showList, 20000);
+}
+
+let tab = "live", openInn = null, lastId = null;
+async function showMatch(id) {
+  document.getElementById("back").style.display = "";
+  if (id !== lastId) { tab = "live"; openInn = null; lastId = id; }
+  let m;
+  try { m = await getMatch(id); } catch (e) { app.innerHTML = `<div class="empty">Match not found.</div>`; return; }
+  const live = m.status === "live";
+  const inns = m.innings || [];
+  if (openInn === null) openInn = inns.length - 1;
+  const line = live ? situation(m) : m.result;
+  let h = `<div class="mh"><div class="t">${esc([seriesNames[m.seriesId], m.stage, m.venue, dateStr(m.date)].filter(Boolean).join(" · "))}${live ? ' <span class="tag live">LIVE</span>' : ""}</div>
+    ${["A", "B"].map(k => `<div class="side"><span>${esc(side(m, k).name)}</span><b>${esc(sideScore(m, k) || "Yet to bat")}</b></div>`).join("")}
+    ${line ? `<div class="gold">${esc(line)}</div>` : ""}
+    ${!live && m.pom ? `<div>Player of the Match: <b>${esc(name(m, m.pom))}</b></div>` : ""}
+    ${live ? `<div class="refresh">Updates every few seconds</div>` : ""}</div>
+    <div class="tabs">${["live", "scorecard", "info"].map(t => `<button class="${tab === t ? "on" : ""}" onclick="setTab('${t}')">${t.toUpperCase()}</button>`).join("")}</div>`;
+  if (tab === "live") h += liveTab(m); else if (tab === "scorecard") h += scorecardTab(m); else h += infoTab(m);
+  app.innerHTML = h;
+  document.title = `${m.title} · RECS Pavilion`;
+  schedule(() => showMatch(id), live ? 5000 : 60000);
+}
+window.setTab = t => { tab = t; route(); };
+window.openInnings = i => { openInn = openInn === i ? -1 : i; route(); };
+
+function liveTab(m) {
+  const inn = (m.innings || []).slice(-1)[0];
+  if (!inn) return `<div class="empty">Match yet to start</div>`;
+  const s = summarize(m, inn);
+  const crr = rate(s.total, s.legal);
+  let h = `<div class="card"><div class="meta">${esc(side(m, inn.batting).name)}${inn.superOver ? " · Super Over" : ""}</div>
+    <div class="big">${s.total}/${s.wkts} <span style="font-size:18px;font-weight:500">(${oversFull(s.legal)}/${inn.overs})</span></div>
+    <div class="stats"><div class="stat"><b>${f2(crr)}</b>CRR</div>`;
+  if (n(inn.target) > 0) { const need = inn.target - s.total, left = inn.overs * 6 - s.legal; h += `<div class="stat"><b>${inn.target}</b>Target</div><div class="stat"><b>${left > 0 && need > 0 ? f2(rate(need, left)) : "-"}</b>RRR</div>`; }
+  h += `</div>${freeHitNext(m, inn) && !inn.closed ? '<div class="res" style="color:#E53935">FREE HIT next ball</div>' : ""}</div>`;
+  const cur = [inn.striker, inn.nonStriker].filter(Boolean);
+  if (!inn.closed && cur.length) {
+    h += `<div class="tbl"><table><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>` +
+      cur.map(id => { const b = s.bat.find(x => x.id === id) || { runs:0, balls:0, fours:0, sixes:0 }; return `<tr><td class="n">${esc(name(m, id))}${id === inn.striker ? " *" : ""}</td><td><b>${b.runs}</b></td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td><td>${f2(b.balls ? b.runs * 100 / b.balls : 0)}</td></tr>`; }).join("") + `</table></div>`;
+    const bid = inn.bowler || (inn.balls || []).filter(b => b.kind === "ball").slice(-1)[0]?.b;
+    const bl = s.bowl.find(x => x.id === bid);
+    if (bl) h += `<div class="tbl"><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ER</th></tr><tr><td class="n">${esc(name(m, bl.id))}</td><td>${oversStr(bl.legal)}</td><td>${bl.maidens}</td><td>${bl.runs}</td><td><b>${bl.wkts}</b></td><td>${f2(rate(bl.runs, bl.legal))}</td></tr></table></div>`;
+    const p = s.parts.slice(-1)[0];
+    if (p && p.unbroken) h += `<div class="extra"><span>Partnership</span><b>${p.runs} (${p.balls})</b></div>`;
+  }
+  const ov = s.overs.slice(-1)[0];
+  if (ov) h += `<div class="card"><div class="meta">This over · ${esc(name(m, ov.bowler))}</div><div class="balls">${ov.balls.map(ballHtml).join("")}</div></div>`;
+  // recent commentary
+  let legal = 0; const lines = [];
+  for (const b of inn.balls || []) {
+    if (b.kind !== "ball") continue;
+    const over = `${Math.floor(legal / 6)}.${legal % 6 + 1}`;
+    if (isLegal(b)) legal++;
+    const lab = ballLabel(b);
+    let txt = `${name(m, b.b)} to ${name(m, b.s)}, `;
+    if (b.w) txt += `<b>OUT!</b> ${esc(name(m, b.out))} ${esc(dismissal(m, b))}`;
+    else if (b.x === "wd") txt += "wide" + (n(b.xr) ? `, ${b.xr} run${b.xr == 1 ? "" : "s"}` : "");
+    else if (b.x === "nb") txt += `no-ball${n(b.r) ? `, ${b.r} off the bat` : ""}`;
+    else if (b.x === "b" || b.x === "lb") txt += `${b.xr} ${b.x === "b" ? "bye" : "leg bye"}${n(b.xr) === 1 ? "" : "s"}`;
+    else txt += n(b.r) === 0 ? "no run" : n(b.r) === 4 ? "<b>FOUR</b>" : n(b.r) === 6 ? "<b>SIX</b>" : `${b.r} run${n(b.r) === 1 ? "" : "s"}`;
+    lines.push(`<div class="com ${b.w ? "W" : lab === "4" ? "F" : lab === "6" ? "S" : ""}"><span class="o">${over}</span><span>${txt}</span></div>`);
+  }
+  if (lines.length) h += `<div class="section">Commentary</div>` + lines.reverse().slice(0, 30).join("");
+  return h;
+}
+
+function scorecardTab(m) {
+  let h = "";
+  (m.innings || []).forEach((inn, i) => {
+    const s = summarize(m, inn); const sd = side(m, inn.batting); const on = openInn === i;
+    h += `<div class="ih ${on ? "on" : ""}" onclick="openInnings(${i})"><span>${esc(sd.name)}${inn.superOver ? " (Super Over)" : ""}</span><span>${s.total}-${s.wkts} (${oversFull(s.legal)}) ${on ? "▲" : "▼"}</span></div>`;
+    if (!on) return;
+    const tagOf = id => sd.captain === id && sd.keeper === id ? " (c & wk)" : sd.captain === id ? " (c)" : sd.viceCaptain === id ? " (vc)" : sd.keeper === id ? " (wk)" : "";
+    const liveInn = m.status === "live" && i === m.innings.length - 1 && !inn.closed;
+    h += `<div class="tbl"><table><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>` +
+      s.bat.map(b => { const how = !b.out && !b.retired && liveInn && (b.id === inn.striker || b.id === inn.nonStriker) ? "batting" : b.how;
+        return `<tr><td class="n">${esc(name(m, b.id) + tagOf(b.id))}<span class="how">${esc(how)}</span></td><td><b>${b.runs}</b></td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td><td>${f2(b.balls ? b.runs * 100 / b.balls : 0)}</td></tr>`; }).join("") + `</table></div>`;
+    const e = s.ex, et = e.wd + e.nb + e.b + e.lb + e.pen;
+    h += `<div class="extra"><span>Extras</span><span><b>${et}</b> (b ${e.b}, lb ${e.lb}, w ${e.wd}, nb ${e.nb}, p ${e.pen})</span></div>`;
+    h += `<div class="extra"><span><b>Total</b></span><span><b>${s.total}-${s.wkts}</b> (${oversFull(s.legal)}) · CRR ${f2(rate(s.total, s.legal))}</span></div>`;
+    const used = new Set(s.bat.map(b => b.id)); const yet = (sd.players || []).filter(id => !used.has(id));
+    if (yet.length) h += `<div class="extra" style="display:block"><b>${liveInn ? "Yet to bat" : "Did not bat"}:</b> ${yet.map(id => esc(name(m, id))).join(", ")}</div>`;
+    h += `<div class="tbl"><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>NB</th><th>WD</th><th>ER</th></tr>` +
+      s.bowl.map(b => `<tr><td class="n">${esc(name(m, b.id))}</td><td>${oversStr(b.legal)}</td><td>${b.maidens}</td><td>${b.runs}</td><td><b>${b.wkts}</b></td><td>${b.noBalls}</td><td>${b.wides}</td><td>${f2(rate(b.runs, b.legal))}</td></tr>`).join("") + `</table></div>`;
+    if (s.fow.length) h += `<div class="tbl"><table><tr><th>Fall of wickets</th><th>Score</th><th>Over</th></tr>` +
+      s.fow.map(f => `<tr><td>${esc(name(m, f.player))}</td><td>${f.score}-${f.wkt}</td><td>${f.overs}</td></tr>`).join("") + `</table></div>`;
+    if (s.parts.length) h += `<div class="tbl"><table><tr><th>Partnerships</th><th>Runs</th><th>Balls</th></tr>` +
+      s.parts.map(p => `<tr><td>${esc(name(m, p.a))}${p.b ? " & " + esc(name(m, p.b)) : ""}</td><td><b>${p.runs}</b>${p.unbroken && liveInn ? "*" : ""}</td><td>${p.balls}</td></tr>`).join("") + `</table></div>`;
+  });
+  return h || `<div class="empty">Match yet to start</div>`;
+}
+
+function infoTab(m) {
+  const rows = [["Match", m.title], ["Series", seriesNames[m.seriesId]], ["Stage", m.stage], ["Type", m.type], ["Date", dateStr(m.date)], ["Venue", m.venue],
+    ["Overs", m.overs], ["Toss", m.tossWinner ? `${side(m, m.tossWinner).name}, chose to ${m.tossDecision === "bat" ? "bat" : "bowl"}` : ""],
+    ["Umpires", [m.umpire1, m.umpire2].filter(Boolean).join(", ")], ["Third umpire", m.thirdUmpire], ["Scorer", m.scorerName]].filter(r => r[1]);
+  let h = `<div class="tbl"><table>${rows.map(r => `<tr><td style="color:var(--muted)">${r[0]}</td><td style="text-align:left">${esc(r[1])}</td></tr>`).join("")}</table></div>`;
+  ["A", "B"].forEach(k => { const sd = side(m, k); h += `<div class="section">${esc(sd.name)} squad</div><div class="card">${(sd.players || []).map(id => esc(name(m, id)) + (sd.captain === id ? " (c)" : "") + (sd.keeper === id ? " (wk)" : "")).join(", ")}</div>`; });
+  return h;
+}
+
+function schedule(fn, ms) { clearTimeout(timer); timer = setTimeout(() => { if (!document.hidden) fn(); else schedule(fn, ms); }, ms); }
+function route() {
+  const id = (location.hash.match(/m=([^&]+)/) || [])[1];
+  if (id) showMatch(decodeURIComponent(id)); else showList();
+}
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); route(); });
+loadSeries().then(route);
+</script>
+</body>
+</html>
