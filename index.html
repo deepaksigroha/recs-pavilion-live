@@ -177,7 +177,7 @@ function summarize(m, inn) {
     const st = batter(b.s); const runs = eventRuns(b); total += runs;
     if (b.x === "wd") ex.wd += 1 + n(b.xr); else if (b.x === "nb") ex.nb += 1 + n(b.xr); else if (b.x === "b") ex.b += n(b.xr); else if (b.x === "lb") ex.lb += n(b.xr);
     ex.pen += n(b.pen);
-    if (st) { st.runs += n(b.r); if (b.x !== "wd") st.balls++; if (n(b.r) === 4) st.fours++; if (n(b.r) === 6) st.sixes++; }
+    if (st) { st.runs += n(b.r); if (b.x !== "wd") st.balls++; if (n(b.r) === 4 && !n(b.ot)) st.fours++; if (n(b.r) === 6 && !n(b.ot)) st.sixes++; }
     if (b.b) { const bl = bowler(b.b); bl.runs += bowlerRuns(b); if (b.x === "wd") bl.wides++; if (b.x === "nb") bl.noBalls++; if (isLegal(b)) { bl.legal++; if (bowlerRuns(b) === 0) bl.dots++; } }
     const oi = Math.floor(legal / 6); while (overs.length <= oi) overs.push({ bowler: b.b, runs:0, legal:0, balls:[], total:0 });
     const ov = overs[oi]; ov.runs += bowlerRuns(b); ov.total += runs; ov.balls.push(ballLabel(b));
@@ -307,6 +307,7 @@ function liveTab(m) {
     else if (b.x === "wd") txt += "wide" + (n(b.xr) ? `, ${b.xr} run${b.xr == 1 ? "" : "s"}` : "");
     else if (b.x === "nb") txt += `no-ball${n(b.r) ? `, ${b.r} off the bat` : ""}`;
     else if (b.x === "b" || b.x === "lb") txt += `${b.xr} ${b.x === "b" ? "bye" : "leg bye"}${n(b.xr) === 1 ? "" : "s"}`;
+    else if (n(b.ot)) txt += `${b.r} runs (incl. ${b.ot} overthrows)`;
     else txt += n(b.r) === 0 ? "no run" : n(b.r) === 4 ? "<b>FOUR</b>" : n(b.r) === 6 ? "<b>SIX</b>" : `${b.r} run${n(b.r) === 1 ? "" : "s"}`;
     lines.push(`<div class="com ${b.w ? "W" : lab === "4" ? "F" : lab === "6" ? "S" : ""}"><span class="o">${over}</span><span>${txt}</span></div>`);
   }
