@@ -1,6 +1,6 @@
 {
-  "versionCode": 130,
-  "versionName": "1.0.130",
+  "versionCode": 134,
+  "versionName": "1.0.134",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Small fix on the App Info screen. Updates now open the installer directly."
+  "notes": "Fits every screen size: small phones, big text and tablets. The app name and headings no longer break onto two lines."
 }
