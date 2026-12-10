@@ -1,1 +1,6 @@
-{"versionCode": 120, "versionName": "1.0.120", "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk", "notes": "Tap the RECS Pavilion logo on Home to open App Info."}
+{
+  "versionCode": 99,
+  "versionName": "1.0.99",
+  "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
+  "notes": "Updates now download by themselves. When one is ready, just tap Install."
+}
