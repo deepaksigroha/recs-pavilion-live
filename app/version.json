@@ -1,6 +1,6 @@
 {
-  "versionCode": 123,
-  "versionName": "1.0.123",
+  "versionCode": 125,
+  "versionName": "1.0.125",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "New permanent app key. Please uninstall the old app once and install this version. Your matches and stats are safe online. From now on, updates download by themselves; just tap Install."
+  "notes": "Score with no internet: balls save on the phone and send when the signal is back. Optional wagon wheel in the Graphs tab. Rankings on Home fixed. If you are still on 1.0.122 or older, uninstall once and install this version (new app key)."
 }
