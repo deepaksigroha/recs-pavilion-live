@@ -1,6 +1,6 @@
 {
-  "versionCode": 129,
-  "versionName": "1.0.129",
+  "versionCode": 130,
+  "versionName": "1.0.130",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Tablet layout fixed: cards sit side by side and news photos are no longer cut. Tap Install and Android installer opens directly."
+  "notes": "Small fix on the App Info screen. Updates now open the installer directly."
 }
