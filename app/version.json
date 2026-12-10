@@ -1,6 +1,6 @@
 {
-  "versionCode": 134,
-  "versionName": "1.0.134",
+  "versionCode": 135,
+  "versionName": "1.0.135",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Fits every screen size: small phones, big text and tablets. The app name and headings no longer break onto two lines."
+  "notes": "Add your birthday (day and month) in Edit profile and Home wishes you on the day. Rankings now work more like ICC: stronger opponents, wins and rescue innings count more."
 }
