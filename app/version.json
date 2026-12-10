@@ -1,6 +1,6 @@
 {
-  "versionCode": 127,
-  "versionName": "1.0.127",
+  "versionCode": 128,
+  "versionName": "1.0.128",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "New On This Day card on Home. Rankings now show provisional players. ICC links moved to the end. If you are still on 1.0.122 or older, uninstall once and install this version (new app key)."
+  "notes": "Easier updates: tap Install and Android installer opens straight away. The first time, allow updates from RECS Pavilion once."
 }
