@@ -1,6 +1,6 @@
 {
-  "versionCode": 122,
-  "versionName": "1.0.122",
+  "versionCode": 123,
+  "versionName": "1.0.123",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Updates now download by themselves. When one is ready, just tap Install."
+  "notes": "New permanent app key. Please uninstall the old app once and install this version. Your matches and stats are safe online. From now on, updates download by themselves; just tap Install."
 }
