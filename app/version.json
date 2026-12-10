@@ -1,6 +1,6 @@
 {
-  "versionCode": 128,
-  "versionName": "1.0.128",
+  "versionCode": 129,
+  "versionName": "1.0.129",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Easier updates: tap Install and Android installer opens straight away. The first time, allow updates from RECS Pavilion once."
+  "notes": "Tablet layout fixed: cards sit side by side and news photos are no longer cut. Tap Install and Android installer opens directly."
 }
