@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RECS Pavilion · Live Scores</title>
 <meta name="description" content="Live cricket scores from Rajkiya Engineering College Sonbhadra">
-<meta name="theme-color" content="#06402B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Ccircle cx='54' cy='54' r='54' fill='%2300875A'/%3E%3Crect x='43' y='40' width='5' height='34' fill='%23fff'/%3E%3Crect x='52' y='40' width='5' height='34' fill='%23fff'/%3E%3Crect x='61' y='40' width='5' height='34' fill='%23fff'/%3E%3Ccircle cx='76' cy='70' r='9' fill='%23E53935'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#009874">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Ccircle cx='54' cy='54' r='54' fill='%2300B48A'/%3E%3Crect x='43' y='40' width='5' height='34' fill='%23fff'/%3E%3Crect x='52' y='40' width='5' height='34' fill='%23fff'/%3E%3Crect x='61' y='40' width='5' height='34' fill='%23fff'/%3E%3Ccircle cx='76' cy='70' r='9' fill='%23E53935'/%3E%3C/svg%3E">
 <style>
-  :root { --pitch:#00875A; --dark:#06402B; --gold:#FFB300; --red:#E53935; --blue:#1565C0; --bg:#F3F5F4; --card:#fff; --muted:#5f6b66; --line:#e3e8e5; }
+  :root { --pitch:#00B48A; --dark:#009874; --gold:#FFB300; --red:#E53935; --blue:#1565C0; --bg:#F3F5F4; --card:#fff; --muted:#5f6b66; --line:#e3e8e5; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:#17211c; }
   a { color:inherit; text-decoration:none; }
@@ -35,7 +35,9 @@
   .mh .side b { font-size:20px; }
   .mh .gold { color:var(--gold); font-weight:600; margin-top:8px; }
   .big { font-size:40px; font-weight:800; }
-  .tabs { display:flex; background:var(--pitch); position:sticky; top:52px; z-index:4; }
+  .tabs { display:flex; background:var(--pitch); }
+  /* scores + tabs stay locked under the logo bar while scrolling, like the app */
+  .pin { position:sticky; top:var(--hh,58px); z-index:4; box-shadow:0 2px 6px rgba(0,0,0,.12); }
   .tabs button { flex:1; background:none; border:0; color:rgba(255,255,255,.75); padding:12px 0; font-weight:700; font-size:14px; letter-spacing:.05em; border-bottom:3px solid transparent; cursor:pointer; }
   .tabs button.on { color:#fff; border-bottom-color:var(--gold); }
   table { width:100%; border-collapse:collapse; font-size:14px; }
@@ -64,14 +66,16 @@
 <body>
 <header>
   <button class="back" id="back" style="display:none" onclick="location.hash=''">&#8592;</button>
-  <svg width="38" height="38" viewBox="0 0 108 108" aria-label="RECS Pavilion logo"><circle cx="54" cy="54" r="52" fill="#fff"/><circle cx="54" cy="54" r="46" fill="#00875A"/><path d="M54,22 L54,31" stroke="#fff" stroke-width="1.6"/><path d="M54,22 L62,24.5 L54,27 Z" fill="#FFB300"/><path d="M28,46 L54,31 L80,46 L76,46 L54,34.5 L32,46 Z" fill="#fff"/><rect x="31" y="46" width="46" height="3" fill="#fff"/><rect x="43" y="55" width="4.4" height="24" fill="#fff"/><rect x="51.8" y="55" width="4.4" height="24" fill="#fff"/><rect x="60.6" y="55" width="4.4" height="24" fill="#fff"/><rect x="42.5" y="52" width="10.5" height="2.4" fill="#FFB300"/><rect x="55" y="52" width="10.5" height="2.4" fill="#FFB300"/><circle cx="75" cy="72" r="8.5" fill="#E53935"/></svg>
+  <svg width="38" height="38" viewBox="0 0 108 108" aria-label="RECS Pavilion logo"><circle cx="54" cy="54" r="52" fill="#fff"/><circle cx="54" cy="54" r="46" fill="#00B48A"/><rect x="36" y="40" width="7" height="36" fill="#fff"/><rect x="47.5" y="40" width="7" height="36" fill="#fff"/><rect x="59" y="40" width="7" height="36" fill="#fff"/><rect x="35" y="34" width="32" height="4" fill="#fff"/><circle cx="75" cy="36" r="6" fill="#E53935"/><circle cx="75" cy="36" r="9.5" fill="none" stroke="#E53935" stroke-width="2"/></svg>
   <a href="#" class="word">RECS<span> Pavilion</span></a>
   <div class="sub">Live scores<br>REC Sonbhadra</div>
 </header>
 <main id="app"><div class="empty">Loading scores…</div></main>
-<div class="foot"><a href="app/" style="display:inline-block;background:#00875A;color:#fff;padding:10px 18px;border-radius:22px;font-weight:700;margin-bottom:12px">📲 Get the RECS Pavilion app</a><br><img src="rec-logo.png" alt="Rajkiya Engineering College Sonbhadra" width="72" height="72" style="margin:6px 0"><br>RECS Pavilion · Developed by Deepak Sigroha, President S.G.C.A.<br>Rajkiya Engineering College Sonbhadra</div>
+<div class="foot"><a href="app/" style="display:inline-block;background:#00B48A;color:#fff;padding:10px 18px;border-radius:22px;font-weight:700;margin-bottom:12px">📲 Get the RECS Pavilion app</a><br><img src="rec-logo.png" alt="Rajkiya Engineering College Sonbhadra" width="72" height="72" style="margin:6px 0"><br>RECS Pavilion · Developed by Deepak Sigroha, President S.G.C.A.<br>Rajkiya Engineering College Sonbhadra</div>
 
 <script>
+function setHH() { const h = document.querySelector("header"); if (h) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px"); }
+window.addEventListener("resize", setHH); window.addEventListener("load", setHH); setHH();
 const PROJECT = "recs-pavilion";
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 
@@ -259,12 +263,12 @@ async function showMatch(id) {
   const inns = m.innings || [];
   if (openInn === null) openInn = inns.length - 1;
   const line = live ? situation(m) : m.result;
-  let h = `<div class="mh"><div class="t">${esc([seriesNames[m.seriesId], m.stage, m.venue, dateStr(m.date)].filter(Boolean).join(" · "))}${live ? ' <span class="tag live">LIVE</span>' : ""}</div>
+  let h = `<div class="pin"><div class="mh"><div class="t">${esc([seriesNames[m.seriesId], m.stage, m.venue, dateStr(m.date)].filter(Boolean).join(" · "))}${live ? ' <span class="tag live">LIVE</span>' : ""}</div>
     ${["A", "B"].map(k => `<div class="side"><span>${esc(side(m, k).name)}</span><b>${esc(sideScore(m, k) || "Yet to bat")}</b></div>`).join("")}
     ${line ? `<div class="gold">${esc(line)}</div>` : ""}
     ${!live && m.pom ? `<div>Player of the Match: <b>${esc(name(m, m.pom))}</b></div>` : ""}
     ${live ? `<div class="refresh">Updates every 15 seconds</div>` : ""}</div>
-    <div class="tabs">${["live", "scorecard", "info"].map(t => `<button class="${tab === t ? "on" : ""}" onclick="setTab('${t}')">${t.toUpperCase()}</button>`).join("")}</div>`;
+    <div class="tabs">${["live", "scorecard", "info"].map(t => `<button class="${tab === t ? "on" : ""}" onclick="setTab('${t}')">${t.toUpperCase()}</button>`).join("")}</div></div>`;
   if (tab === "live") h += liveTab(m); else if (tab === "scorecard") h += scorecardTab(m); else h += infoTab(m);
   app.innerHTML = h;
   document.title = `${m.title} · RECS Pavilion`;
