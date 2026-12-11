@@ -1,6 +1,6 @@
 {
-  "versionCode": 155,
-  "versionName": "1.0.155",
+  "versionCode": 156,
+  "versionName": "1.0.156",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "🎙️ Voice scoring: if the phone's offline Hindi pack is missing it now retries online by itself, and if it still can't listen it tells you the real reason instead of a generic message.\n🗂️ Admin → Roles: collapsible sections, search by name or cap number, and an Activity tab."
+  "notes": "📊 Test players now show their runs, wickets and other stats in Profile, Records and Stats while Test mode is on. Once your first real match is finished, test data drops out of the stats.\n🎙️ Voice scoring retries online when the offline pack fails, and tells you the real reason if it still can't listen."
 }
