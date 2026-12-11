@@ -1,6 +1,6 @@
 {
-  "versionCode": 153,
-  "versionName": "1.0.153",
+  "versionCode": 154,
+  "versionName": "1.0.154",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "🔎 Admin → Roles: search by name or cap number, and the long Players list now stays collapsed until you need it.\n📋 New Activity tab for admins: see who approved, rejected, changed roles or deleted, and when."
+  "notes": "🗂️ Admin → Roles: fold or open any section (Core, Admins, Scorers, Players) and a Collapse all / Expand all button. Super admin always stays visible.\n🔎 Search by name or cap number, and a new Activity tab showing who approved, rejected, changed roles or deleted."
 }
