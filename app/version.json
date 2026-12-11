@@ -1,6 +1,6 @@
 {
-  "versionCode": 157,
-  "versionName": "1.0.157",
+  "versionCode": 159,
+  "versionName": "1.0.159",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "🏏 Scoring: new SR key for short runs (counted and not counted, strike still changes), and Penalty runs can now go to either side with a reason: helmet hit, deliberate short run, pitch damage, time wasting or other. A penalty to the fielding side raises the chase target.\n🎙️ Voice scoring: if the in-app listener keeps disconnecting, the mic now opens the phone's own Google voice pop-up instead.\n📊 Test players show their stats while Test mode is on."
+  "notes": "⚡ Powerplay: set the powerplay overs when starting any match (0 = none), or in a tournament as a default. The scoreboard shows a Powerplay tag while it's on, and you can change it mid-match from the ⋮ menu.\n📊 Scorecard and Graphs now split each innings into Powerplay, Middle and Death overs with runs, wickets and run rate."
 }
