@@ -1,6 +1,6 @@
 {
-  "versionCode": 152,
-  "versionName": "1.0.152",
+  "versionCode": 153,
+  "versionName": "1.0.153",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "📻 Radio now sounds like a real broadcast: two commentators, excited and tense moods, fifties, hundreds, hat-tricks, partnerships, chase pressure, over summaries and match result in Hindi, Haryanvi, Bhojpuri and English. Keeps playing with the screen off.\n⚔️ Head-to-head inside Compare: how two players did against each other.\n👤 Player profile upgrade: REC rank, Clutch rating, 6-month rating graph, captaincy record, college records held, next milestone and a badges shelf.\n🪪 Shareable player card now shows rank and badges."
+  "notes": "🔎 Admin → Roles: search by name or cap number, and the long Players list now stays collapsed until you need it.\n📋 New Activity tab for admins: see who approved, rejected, changed roles or deleted, and when."
 }
