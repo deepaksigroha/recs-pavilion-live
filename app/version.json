@@ -1,6 +1,6 @@
 {
-  "versionCode": 159,
-  "versionName": "1.0.159",
+  "versionCode": 160,
+  "versionName": "1.0.160",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "⚡ Powerplay: set the powerplay overs when starting any match (0 = none), or in a tournament as a default. The scoreboard shows a Powerplay tag while it's on, and you can change it mid-match from the ⋮ menu.\n📊 Scorecard and Graphs now split each innings into Powerplay, Middle and Death overs with runs, wickets and run rate."
+  "notes": "📻 Radio commentary: new \"Play when app is minimised\" option in the radio menu. It is off by default, so commentary pauses when you leave the app or lock the screen and resumes when you come back. Turn it on to keep listening in the background."
 }
