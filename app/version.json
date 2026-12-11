@@ -1,6 +1,6 @@
 {
-  "versionCode": 147,
-  "versionName": "1.0.147",
+  "versionCode": 148,
+  "versionName": "1.0.148",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "\u26a1 Quick start: just name the teams and start. Add players by cap number or name as they bat, bowl or take a catch."
+  "notes": "\ud83d\udcdd Up to 4 backup scorers per match. \u23f8 Pause and resume a match (rain, light, breaks, next day). \ud83d\udcc5 Postpone or prepone matches with a reason; everyone is told."
 }
