@@ -1,6 +1,6 @@
 {
-  "versionCode": 156,
-  "versionName": "1.0.156",
+  "versionCode": 157,
+  "versionName": "1.0.157",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "📊 Test players now show their runs, wickets and other stats in Profile, Records and Stats while Test mode is on. Once your first real match is finished, test data drops out of the stats.\n🎙️ Voice scoring retries online when the offline pack fails, and tells you the real reason if it still can't listen."
+  "notes": "🏏 Scoring: new SR key for short runs (counted and not counted, strike still changes), and Penalty runs can now go to either side with a reason: helmet hit, deliberate short run, pitch damage, time wasting or other. A penalty to the fielding side raises the chase target.\n🎙️ Voice scoring: if the in-app listener keeps disconnecting, the mic now opens the phone's own Google voice pop-up instead.\n📊 Test players show their stats while Test mode is on."
 }
