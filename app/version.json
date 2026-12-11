@@ -1,6 +1,6 @@
 {
-  "versionCode": 160,
-  "versionName": "1.0.160",
+  "versionCode": 161,
+  "versionName": "1.0.161",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "📻 Radio commentary: new \"Play when app is minimised\" option in the radio menu. It is off by default, so commentary pauses when you leave the app or lock the screen and resumes when you come back. Turn it on to keep listening in the background."
+  "notes": "↩ Undo: a scorer can undo the current over, an admin two overs, the super admin any ball. Undone balls show above the score as chips; tap one for details, and Redo puts the latest back.\n✏ Long-press a ball in \"This over\" to correct it (it shakes and vibrates, shows what is recorded, one tap fixes it). Admins can edit any ball and reopen a finished match.\n🏏 Short runs can now be 1 to 4.\n🔊 Super admin can switch spoken ball announcements on (off by default); when off the option is hidden."
 }
