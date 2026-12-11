@@ -1,6 +1,6 @@
 {
-  "versionCode": 169,
-  "versionName": "1.0.169",
+  "versionCode": 172,
+  "versionName": "1.0.172",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "🏠 Cleaner Home: new 🔔 bell in the top bar opens all announcements (red dot when there is a new one). A pinned announcement shows as a slim one-line strip on top, tap to open. Quick links reordered: Hall of Caps, My stats, Rankings, Records first (Series and Stats are in the bottom bar). Auto teams, Next match and Announce show only for scorers and admins."
+  "notes": "Top bar re-ordered: search, then the 🔔 bell on the far right. ⚙ Settings stays for the super admin only. Also includes the 1.0.169 Home changes: 🔔 announcements list, one-line pinned notice strip, and the shorter quick-links row."
 }
