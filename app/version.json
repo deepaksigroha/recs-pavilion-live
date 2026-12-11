@@ -1,6 +1,6 @@
 {
-  "versionCode": 164,
-  "versionName": "1.0.164",
+  "versionCode": 167,
+  "versionName": "1.0.167",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "📻 Radio: choose a male or female voice (the second commentator takes the other), and \"Try a different voice\" if the phone's voice doesn't match. Only Hindi and English are kept. Team names are read in full, e.g. Mining Engineering Miners.\n📳 Vibration now works on keypad taps and on long-press of a ball, even if the phone's touch feedback is off.\n🎙 Super admin can switch \"Speak the ball\" (voice scoring) on or off in ⚙ Features. It is off by default and the button is hidden when off.\n📝 A player named as a backup scorer now gets a notification."
+  "notes": "📢 Announcements: admins can post a message from Home (📢 Announce chip), pin it, and delete it later. It shows as a notice board at the top of Home and everyone gets a notification, even if the app is closed (within about 15 to 30 minutes). The super admin can switch it off in ⚙ Features."
 }
