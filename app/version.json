@@ -1,6 +1,6 @@
 {
-  "versionCode": 146,
-  "versionName": "1.0.146",
+  "versionCode": 147,
+  "versionName": "1.0.147",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Cleaner Home: the cricket history card is removed. Pull down at the top of Home to refresh news."
+  "notes": "\u26a1 Quick start: just name the teams and start. Add players by cap number or name as they bat, bowl or take a catch."
 }
