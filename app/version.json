@@ -1,6 +1,6 @@
 {
-  "versionCode": 154,
-  "versionName": "1.0.154",
+  "versionCode": 155,
+  "versionName": "1.0.155",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "🗂️ Admin → Roles: fold or open any section (Core, Admins, Scorers, Players) and a Collapse all / Expand all button. Super admin always stays visible.\n🔎 Search by name or cap number, and a new Activity tab showing who approved, rejected, changed roles or deleted."
+  "notes": "🎙️ Voice scoring: if the phone's offline Hindi pack is missing it now retries online by itself, and if it still can't listen it tells you the real reason instead of a generic message.\n🗂️ Admin → Roles: collapsible sections, search by name or cap number, and an Activity tab."
 }
