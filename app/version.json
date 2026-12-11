@@ -1,6 +1,6 @@
 {
-  "versionCode": 167,
-  "versionName": "1.0.167",
+  "versionCode": 169,
+  "versionName": "1.0.169",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "📢 Announcements: admins can post a message from Home (📢 Announce chip), pin it, and delete it later. It shows as a notice board at the top of Home and everyone gets a notification, even if the app is closed (within about 15 to 30 minutes). The super admin can switch it off in ⚙ Features."
+  "notes": "🏠 Cleaner Home: new 🔔 bell in the top bar opens all announcements (red dot when there is a new one). A pinned announcement shows as a slim one-line strip on top, tap to open. Quick links reordered: Hall of Caps, My stats, Rankings, Records first (Series and Stats are in the bottom bar). Auto teams, Next match and Announce show only for scorers and admins."
 }
