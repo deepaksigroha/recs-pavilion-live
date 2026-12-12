@@ -1,6 +1,6 @@
 {
-  "versionCode": 172,
-  "versionName": "1.0.172",
+  "versionCode": 174,
+  "versionName": "1.0.174",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Top bar re-ordered: search, then the 🔔 bell on the far right. ⚙ Settings stays for the super admin only. Also includes the 1.0.169 Home changes: 🔔 announcements list, one-line pinned notice strip, and the shorter quick-links row."
+  "notes": "✏ Wrong player picked by mistake? While scoring, open ⋮ → Wrong player name? Fix it. Choose the wrong player and the right one, and everything the wrong player did in that match moves to the right person. Admins can also do it on finished matches (match ⋮ menu)."
 }
