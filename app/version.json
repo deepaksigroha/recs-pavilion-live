@@ -1,6 +1,6 @@
 {
-  "versionCode": 189,
-  "versionName": "1.0.189",
+  "versionCode": 193,
+  "versionName": "1.0.193",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Admin: finished match ⋮ → Correct match (change or swap team names, wickets). Guests: suggested merges plus Undo (last 10). Admin tabs swipe, Roles folded by default, tab and scroll remembered. New match: saved team names as suggestions. Scorecard images show full team names."
+  "notes": "Scorecard: long press an out batter to fix how he was out (admin); while scoring ⋮ → Fix a wicket. Guest profile: merge card with suggestions at the top. Correct match: set captain, vice-captain and wicketkeeper afterwards."
 }
