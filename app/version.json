@@ -1,6 +1,6 @@
 {
-  "versionCode": 174,
-  "versionName": "1.0.174",
+  "versionCode": 176,
+  "versionName": "1.0.176",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "✏ Wrong player picked by mistake? While scoring, open ⋮ → Wrong player name? Fix it. Choose the wrong player and the right one, and everything the wrong player did in that match moves to the right person. Admins can also do it on finished matches (match ⋮ menu)."
+  "notes": "🏏 Scoring: ⋮ → Change bowler (before the first ball, or fix who bowled the balls so far), ⋮ → Change batter at the crease (before he faces a ball). Changing overs mid-match (rain, bad light) now also updates the per-bowler over limit."
 }
