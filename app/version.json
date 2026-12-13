@@ -1,6 +1,6 @@
 {
-  "versionCode": 193,
-  "versionName": "1.0.193",
+  "versionCode": 197,
+  "versionName": "1.0.197",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Scorecard: long press an out batter to fix how he was out (admin); while scoring ⋮ → Fix a wicket. Guest profile: merge card with suggestions at the top. Correct match: set captain, vice-captain and wicketkeeper afterwards."
+  "notes": "Match screen: after opening a player profile you come back to the same tab and innings. Fix a wicket: new Caught & bowled option."
 }
