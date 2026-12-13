@@ -1,6 +1,6 @@
 {
-  "versionCode": 200,
-  "versionName": "1.0.200",
+  "versionCode": 206,
+  "versionName": "1.0.206",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Series: add played friendly matches to a series, total matches (Match X of N), head-to-head score, team flag or logo. Fix a wicket: pick any player or type a guest name for the fielder."
+  "notes": "Series: About this series line, saved team names as one-tap chips, keyboard no longer hides fields. Super admin: Teams > Saved team names, long press to hide wrong names."
 }
