@@ -1,6 +1,6 @@
 {
-  "versionCode": 211,
-  "versionName": "1.0.211",
+  "versionCode": 213,
+  "versionName": "1.0.213",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Series page: swipe left and right between tabs."
+  "notes": "Super admin: Correct match now has Overs of this match, to remove extra dot overs a scorer added by mistake. Score and wickets stay the same."
 }
