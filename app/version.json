@@ -1,6 +1,6 @@
 {
-  "versionCode": 179,
-  "versionName": "1.0.179",
+  "versionCode": 189,
+  "versionName": "1.0.189",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "🏏 Admin: finished match ⋮ → Correct result / wickets (fixes a wrong wicket margin and moves extra players to the bench). New match: a warning when a side has more than 11 players. Guest merge now moves bench and 12th man too."
+  "notes": "Admin: finished match ⋮ → Correct match (change or swap team names, wickets). Guests: suggested merges plus Undo (last 10). Admin tabs swipe, Roles folded by default, tab and scroll remembered. New match: saved team names as suggestions. Scorecard images show full team names."
 }
