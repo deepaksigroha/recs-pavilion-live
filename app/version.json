@@ -1,6 +1,6 @@
 {
-  "versionCode": 206,
-  "versionName": "1.0.206",
+  "versionCode": 209,
+  "versionName": "1.0.209",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Series: About this series line, saved team names as one-tap chips, keyboard no longer hides fields. Super admin: Teams > Saved team names, long press to hide wrong names."
+  "notes": "Series: Player of the Tournament card with photo and share picture, MORE tab and menu for certificates, photos, fixtures, add played matches. Rivalry table shows full team names without points or NRR."
 }
