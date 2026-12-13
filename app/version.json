@@ -1,6 +1,6 @@
 {
-  "versionCode": 197,
-  "versionName": "1.0.197",
+  "versionCode": 200,
+  "versionName": "1.0.200",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Match screen: after opening a player profile you come back to the same tab and innings. Fix a wicket: new Caught & bowled option."
+  "notes": "Series: add played friendly matches to a series, total matches (Match X of N), head-to-head score, team flag or logo. Fix a wicket: pick any player or type a guest name for the fielder."
 }
