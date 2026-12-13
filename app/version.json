@@ -1,6 +1,6 @@
 {
-  "versionCode": 176,
-  "versionName": "1.0.176",
+  "versionCode": 179,
+  "versionName": "1.0.179",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "🏏 Scoring: ⋮ → Change bowler (before the first ball, or fix who bowled the balls so far), ⋮ → Change batter at the crease (before he faces a ball). Changing overs mid-match (rain, bad light) now also updates the per-bowler over limit."
+  "notes": "🏏 Admin: finished match ⋮ → Correct result / wickets (fixes a wrong wicket margin and moves extra players to the bench). New match: a warning when a side has more than 11 players. Guest merge now moves bench and 12th man too."
 }
