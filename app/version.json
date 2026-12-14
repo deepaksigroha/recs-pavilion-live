@@ -1,6 +1,6 @@
 {
-  "versionCode": 217,
-  "versionName": "1.0.217",
+  "versionCode": 220,
+  "versionName": "1.0.220",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Admin: new Players tab and Merge log tab (Guests tab is cleaner now). Tabs on Admin, Match and Series pages no longer float in the middle of the screen."
+  "notes": "Match cards show each team's logo or flag. Search > Teams lists every team and opens the logo/flag editor. Home buttons shrink while scrolling so they don't cover the rankings."
 }
