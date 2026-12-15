@@ -1,6 +1,6 @@
 {
-  "versionCode": 231,
-  "versionName": "1.0.231",
+  "versionCode": 234,
+  "versionName": "1.0.234",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Tab swipe now works on the whole screen in both directions, and wraps from the last tab to the first."
+  "notes": "The open tab now stands out everywhere: bold with a thick underline, other tabs faded."
 }
