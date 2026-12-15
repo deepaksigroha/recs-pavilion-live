@@ -1,6 +1,6 @@
 {
-  "versionCode": 234,
-  "versionName": "1.0.234",
+  "versionCode": 241,
+  "versionName": "1.0.241",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "The open tab now stands out everywhere: bold with a thick underline, other tabs faded."
+  "notes": "Share app from the Home top bar and footer, WhatsApp feedback, tappable Rankings heading, and a clearer open tab everywhere."
 }
