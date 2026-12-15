@@ -1,6 +1,6 @@
 {
-  "versionCode": 224,
-  "versionName": "1.0.224",
+  "versionCode": 226,
+  "versionName": "1.0.226",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Matches: swipe between All, Live and Completed, and search by team. Search > Teams: tap a series team to make it a full team with its own page. Team logo or flag now shows in scorecards, squads and fixtures. Settings are grouped into sections."
+  "notes": "Search: the Players and Series tabs now list everyone before you type, like the Teams tab."
 }
