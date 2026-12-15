@@ -1,6 +1,6 @@
 {
-  "versionCode": 253,
-  "versionName": "1.0.253",
+  "versionCode": 257,
+  "versionName": "1.0.257",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Widget fixed (it could not be added). Player popup next to the name in the scorecard. Score card colours, blue news card, team vs team, profile highlights, highlights card, live stream link (off by default)."
+  "notes": "Scorecard: gold strip for not out batters, blue strip and bowling tag for the current bowler, * on the striker. Widget and player popup fixes from the last update."
 }
