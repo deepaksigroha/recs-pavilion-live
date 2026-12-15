@@ -1,6 +1,6 @@
 {
-  "versionCode": 257,
-  "versionName": "1.0.257",
+  "versionCode": 260,
+  "versionName": "1.0.260",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Scorecard: gold strip for not out batters, blue strip and bowling tag for the current bowler, * on the striker. Widget and player popup fixes from the last update."
+  "notes": "New light colours for score cards, gradient colour options for the Rankings card (Settings > Look, super admin), colour previews, reset buttons, team colour on badges, and no more harmless cancel toasts."
 }
