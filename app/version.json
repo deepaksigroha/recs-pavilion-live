@@ -1,6 +1,6 @@
 {
-  "versionCode": 226,
-  "versionName": "1.0.226",
+  "versionCode": 229,
+  "versionName": "1.0.229",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Search: the Players and Series tabs now list everyone before you type, like the Teams tab."
+  "notes": "Swipe left or right to change tabs on Search, Rankings, Records, Fixtures, Player profile and the NRR calculator."
 }
