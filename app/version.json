@@ -1,6 +1,6 @@
 {
-  "versionCode": 247,
-  "versionName": "1.0.247",
+  "versionCode": 249,
+  "versionName": "1.0.249",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Player photos on Player of the Match and milestone cards, and in the header of downloaded scorecards."
+  "notes": "New look: score card colours (admin picks), blue news card, green rankings. Widget with logos, live batters and Player of the Match. Team vs team record, scorecard mini card, profile highlights, highlights card, live stream link (off by default)."
 }
