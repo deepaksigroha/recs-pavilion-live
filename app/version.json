@@ -1,6 +1,6 @@
 {
-  "versionCode": 282,
-  "versionName": "1.0.282",
+  "versionCode": 287,
+  "versionName": "1.0.287",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "The team page now counts a team's matches, wins and losses by team id or by the same team name, so Played, Won and Lost no longer show 0 for teams that have played."
+  "notes": "New player profile with Info, Batting, Bowling, Fielding and Form tabs (swipe between them). Tapping a name in the scorecard now opens Innings Insights directly. Insights show balls faced, vs bowlers / vs batters, over by over with run chips, Powerplay / Middle / Death phases, wickets, runs per over bars and tappable graphs."
 }
