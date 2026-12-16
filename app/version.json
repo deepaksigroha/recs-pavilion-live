@@ -1,6 +1,6 @@
 {
-  "versionCode": 270,
-  "versionName": "1.0.270",
+  "versionCode": 275,
+  "versionName": "1.0.275",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Search and mic now in the top bar of main screens (the mic opens Search and listens at once). Voice search speaks the answer and a short player intro. New smart questions: last 5 innings, kal ka match, parso kaun jeeta, ECE ka record, and a 'did you mean' line. RECS season card, Best XI of the season and each player's season card (Stats tab and player profile)."
+  "notes": "A search bar with a mic inside it on Matches, Series, Stats and Rankings, and a cleaner mic icon. While you speak, the mic gets a moving colour ring and your words appear in the bar, with no Google pop-up. The phone now says full words (wickets, average, strike rate) and reads team short names letter by letter, in search, the ball announcer and the radio."
 }
