@@ -1,6 +1,6 @@
 {
-  "versionCode": 267,
-  "versionName": "1.0.267",
+  "versionCode": 270,
+  "versionName": "1.0.270",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Smart search: forgives spelling mistakes, reads Hinglish and Hindi, answers questions like top batter or rahul ka highest score, new Matches tab, Branch, Year, Role and Date filters, recent searches. Voice search with a listening card (super admin can switch it off), and a player popup on answers."
+  "notes": "Search and mic now in the top bar of main screens (the mic opens Search and listens at once). Voice search speaks the answer and a short player intro. New smart questions: last 5 innings, kal ka match, parso kaun jeeta, ECE ka record, and a 'did you mean' line. RECS season card, Best XI of the season and each player's season card (Stats tab and player profile)."
 }
