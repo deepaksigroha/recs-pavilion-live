@@ -1,6 +1,6 @@
 {
-  "versionCode": 260,
-  "versionName": "1.0.260",
+  "versionCode": 267,
+  "versionName": "1.0.267",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "New light colours for score cards, gradient colour options for the Rankings card (Settings > Look, super admin), colour previews, reset buttons, team colour on badges, and no more harmless cancel toasts."
+  "notes": "Smart search: forgives spelling mistakes, reads Hinglish and Hindi, answers questions like top batter or rahul ka highest score, new Matches tab, Branch, Year, Role and Date filters, recent searches. Voice search with a listening card (super admin can switch it off), and a player popup on answers."
 }
