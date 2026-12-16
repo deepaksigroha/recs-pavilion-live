@@ -1,6 +1,6 @@
 {
-  "versionCode": 287,
-  "versionName": "1.0.287",
+  "versionCode": 289,
+  "versionName": "1.0.289",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "New player profile with Info, Batting, Bowling, Fielding and Form tabs (swipe between them). Tapping a name in the scorecard now opens Innings Insights directly. Insights show balls faced, vs bowlers / vs batters, over by over with run chips, Powerplay / Middle / Death phases, wickets, runs per over bars and tappable graphs."
+  "notes": "New Player of the Match card with a mint colour. Tap the player to open his Innings Insights, and use the Share card button to share the card."
 }
