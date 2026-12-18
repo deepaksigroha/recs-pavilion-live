@@ -1,6 +1,6 @@
 {
-  "versionCode": 289,
-  "versionName": "1.0.289",
+  "versionCode": 291,
+  "versionName": "1.0.291",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "New Player of the Match card with a mint colour. Tap the player to open his Innings Insights, and use the Share card button to share the card."
+  "notes": "Roles: tick Admin, Scorer, Core and Cap with colours. Core Management Team powers. Registration no longer has a Core option."
 }
