@@ -1,6 +1,6 @@
 {
-  "versionCode": 291,
-  "versionName": "1.0.291",
+  "versionCode": 293,
+  "versionName": "1.0.293",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Roles: tick Admin, Scorer, Core and Cap with colours. Core Management Team powers. Registration no longer has a Core option."
+  "notes": "Admin players list: role chips and a Roles button with tick boxes for Admin, Scorer, Core and Cap."
 }
