@@ -1,6 +1,6 @@
 {
-  "versionCode": 310,
-  "versionName": "1.0.310",
+  "versionCode": 313,
+  "versionName": "1.0.313",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Innings insights: tapping a ball now shows its details in a card above, in that over's colour (Batting and Bowling)."
+  "notes": "Tablet and wide-screen support: content is centred in a max-width column, Innings Insights shows two columns on tablets, ball grid and over rows use the extra space."
 }
