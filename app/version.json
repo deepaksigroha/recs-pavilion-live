@@ -1,6 +1,6 @@
 {
-  "versionCode": 299,
-  "versionName": "1.0.299",
+  "versionCode": 306,
+  "versionName": "1.0.306",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Correct this match: set the powerplay overs after the match."
+  "notes": "Series Quick start and auto teams. New match: player suggestions, 20 overs default, remembered venue and powerplay, unfinished setup restore, live duplicate warning. Correct this match: bowler limit, venue, date, stage, umpires, change preview. Innings insights: over colour strips, 50/100 stars, tap for details, rate colours."
 }
