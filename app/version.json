@@ -1,6 +1,6 @@
 {
-  "versionCode": 315,
-  "versionName": "1.0.315",
+  "versionCode": 318,
+  "versionName": "1.0.318",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Tablet landscape and portrait fix: top bar, content, bottom menu and buttons now sit together in one centred column on wide screens."
+  "notes": "App is full width again on tablets, like on phones. Innings Insights keeps its two-column tablet layout. Long ball labels no longer overlap the over number."
 }
