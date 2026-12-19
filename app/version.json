@@ -1,6 +1,6 @@
 {
-  "versionCode": 313,
-  "versionName": "1.0.313",
+  "versionCode": 315,
+  "versionName": "1.0.315",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Tablet and wide-screen support: content is centred in a max-width column, Innings Insights shows two columns on tablets, ball grid and over rows use the extra space."
+  "notes": "Tablet landscape and portrait fix: top bar, content, bottom menu and buttons now sit together in one centred column on wide screens."
 }
