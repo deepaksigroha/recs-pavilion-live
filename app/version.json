@@ -1,6 +1,6 @@
 {
-  "versionCode": 297,
-  "versionName": "1.0.297",
+  "versionCode": 299,
+  "versionName": "1.0.299",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Cap number order in all player lists. Core Team order: Dr Bhavna Arora first, then members without a cap, then by cap."
+  "notes": "Correct this match: set the powerplay overs after the match."
 }
