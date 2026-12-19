@@ -1,6 +1,6 @@
 {
-  "versionCode": 306,
-  "versionName": "1.0.306",
+  "versionCode": 310,
+  "versionName": "1.0.310",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Series Quick start and auto teams. New match: player suggestions, 20 overs default, remembered venue and powerplay, unfinished setup restore, live duplicate warning. Correct this match: bowler limit, venue, date, stage, umpires, change preview. Innings insights: over colour strips, 50/100 stars, tap for details, rate colours."
+  "notes": "Innings insights: tapping a ball now shows its details in a card above, in that over's colour (Batting and Bowling)."
 }
