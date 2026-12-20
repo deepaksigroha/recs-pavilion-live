@@ -11,6 +11,8 @@
   .top{background:#00B386;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   .top b{font-size:18px} .top b span{color:#FFB300}
   .top a{background:#fff;color:#00875A;text-decoration:none;font-weight:700;font-size:13px;padding:7px 12px;border-radius:18px;white-space:nowrap}
+  .btns{display:flex;gap:6px} .top a.red{background:#E53935;color:#fff;display:inline-flex;align-items:center;gap:4px}
+  @media(max-width:380px){.top a{font-size:12px;padding:6px 9px}.top b{font-size:16px}}
   .wrap{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh}
   .event{background:var(--teal);color:#BFEFF5;font-size:12px;padding:8px 16px}
   .pad{padding:16px}
@@ -37,13 +39,14 @@
   .foot{font-size:11px;color:var(--muted);padding:6px 16px 28px;text-align:center}
   .msg{padding:40px 20px;text-align:center;color:var(--muted)}
 </style></head><body>
-<div class="top"><b>RECS <span>Pavilion</span></b><a id="open" href="#">Open in app</a></div>
+<div class="top"><b>RECS <span>Pavilion</span></b><span class="btns"><a id="sc" class="red" href="#"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M13 6h8M13 10h5M13 16h8M13 20h5"/></svg>Full scorecard</a><a id="open" href="#">Open in app</a></span></div>
 <div class="wrap" id="root"><div class="msg">Loading the match report...</div></div>
 <script>
 const BASE = "https://firestore.googleapis.com/v1/projects/recs-pavilion/databases/(default)/documents";
 const id = new URLSearchParams(location.search).get("m") || "";
 const root = document.getElementById("root");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+document.getElementById("sc").href = "https://deepaksigroha.github.io/recs-pavilion-live/#m=" + encodeURIComponent(id);
 document.getElementById("open").href = "intent://article/" + encodeURIComponent(id) + "#Intent;scheme=reccricket;package=in.recsonbhadra.cricket;S.browser_fallback_url=" + encodeURIComponent("https://deepaksigroha.github.io/recs-pavilion-live/") + ";end";
 
 async function field(path, name) {

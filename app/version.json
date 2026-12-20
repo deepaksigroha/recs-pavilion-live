@@ -1,6 +1,6 @@
 {
-  "versionCode": 336,
-  "versionName": "1.0.336",
+  "versionCode": 339,
+  "versionName": "1.0.339",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Match report: share as an image card for WhatsApp (or as a link), team logos on the score cards, and the RECS Pavilion logo in link previews."
+  "notes": "Match report: Full scorecard button on the web page and an icon in the app, player names in dismissals fixed, and a fresh WhatsApp link preview with the RECS Pavilion logo."
 }
