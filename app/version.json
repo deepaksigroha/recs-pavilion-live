@@ -1,6 +1,6 @@
 {
-  "versionCode": 318,
-  "versionName": "1.0.318",
+  "versionCode": 320,
+  "versionName": "1.0.320",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "App is full width again on tablets, like on phones. Innings Insights keeps its two-column tablet layout. Long ball labels no longer overlap the over number."
+  "notes": "Super admin can now switch a match between Official and Test from Correct this match."
 }
