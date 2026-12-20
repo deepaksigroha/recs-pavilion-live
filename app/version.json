@@ -1,6 +1,6 @@
 {
-  "versionCode": 333,
-  "versionName": "1.0.333",
+  "versionCode": 336,
+  "versionName": "1.0.336",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Match report is now more detailed (innings phases, chase, milestones, series standing) with standard newspaper styling, and uses the full width on tablets and landscape. Two-team series table shows NRR."
+  "notes": "Match report: share as an image card for WhatsApp (or as a link), team logos on the score cards, and the RECS Pavilion logo in link previews."
 }

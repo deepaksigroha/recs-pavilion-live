@@ -3,8 +3,8 @@
 <title>RECS Pavilion · Match report</title>
 <meta name="description" content="Match report from RECS Pavilion, the cricket app of Rajkiya Engineering College Sonbhadra.">
 <meta property="og:title" content="RECS Pavilion · Match report">
-<meta property="og:description" content="Read the full match report and scorecard.">
-<meta property="og:image" content="https://deepaksigroha.github.io/recs-pavilion-live/rec-logo.png">
+<meta property="og:description" content="Full scorecard, Player of the Match and the story of the game.">
+<meta property="og:image" content="https://deepaksigroha.github.io/recs-pavilion-live/recs-pavilion-logo.png">
 <style>
   :root{--paper:#FBF6E9;--ink:#1F2A24;--teal:#00606F;--deep:#00404B;--blue:#1A5FA8;--gold:#B36B00;--rule:#D9CFAF;--muted:#5A645E}
   *{box-sizing:border-box} body{margin:0;background:#E9E3D0;color:var(--ink);font-family:Roboto,system-ui,sans-serif}
@@ -19,7 +19,7 @@
   .sub{font-family:Georgia,serif;font-style:italic;color:#3A4540;font-size:16px;margin:0 0 10px}
   .dl{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 0;margin-bottom:14px}
   .scores{display:flex;gap:10px;margin-bottom:14px}
-  .sc{flex:1;border-radius:10px;padding:10px;color:#fff} .sc small{display:block;font-size:12px;color:#D7EEF2} .sc b{font-size:22px} .sc i{display:block;font-style:normal;font-size:12px;color:#FFC94D}
+  .sc{flex:1;border-radius:10px;padding:10px;color:#fff;position:relative} .lg{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700} .lg img{width:100%;height:100%;object-fit:cover;background:#fff} .sc small{display:block;font-size:12px;color:#D7EEF2} .sc b{font-size:22px} .sc i{display:block;font-style:normal;font-size:12px;color:#FFC94D}
   p.body{font-family:Georgia,serif;font-size:16px;line-height:1.6;margin:0 0 11px}
   .quote{background:#FFF1CC;border-left:4px solid #FFB300;padding:10px 12px;margin:12px 0;font-family:Georgia,serif;font-size:19px;line-height:1.35;font-weight:500;color:#7A4A00}
   .star{display:flex;gap:14px;align-items:center;background:#E1F5EE;border-radius:12px;padding:12px;margin:12px 0}
@@ -67,7 +67,7 @@ async function main() {
   if (r.sub) h += `<p class="sub">${esc(r.sub)}</p>`;
   h += `<div class="dl"><b>${esc(r.dateline)}</b> &nbsp;|&nbsp; By RECS Pavilion Desk</div>`;
   h += '<div class="scores">' + r.teams.slice(0, 2).map((t, i) => {
-    const sc = t.s.split(" ("); return `<div class="sc" style="background:${i ? "#1A5FA8" : "#00606F"}"><small>${esc(t.n)}</small><b>${esc(sc[0])}</b><i>${esc((sc[1] || "").replace(")", "").replace(" ov", " overs"))}</i></div>`;
+    const sc = t.s.split(" ("); return `<div class="sc" style="background:${i ? "#1A5FA8" : "#00606F"}"><div class="lg" id="lg${i}">${esc(initials(t.n))}</div><small>${esc(t.n)}</small><b>${esc(sc[0])}</b><i>${esc((sc[1] || "").replace(")", "").replace(" ov", " overs"))}</i></div>`;
   }).join("") + "</div>";
   r.paras.forEach((p, i) => { h += `<p class="body">${esc(p)}</p>`; });
   if (r.pomName) h += `<div class="star"><div class="ph" id="ph">${esc(initials(r.pomName))}</div><div><small>${r.pomSuggested ? "Standout performer" : "Player of the Match"}</small><h3>${esc(r.pomName)}</h3>${r.pomTeam ? `<div>${esc(r.pomTeam)}</div>` : ""}${r.pomLine ? `<div>${esc(r.pomLine)}</div>` : ""}</div></div>`;
@@ -88,6 +88,14 @@ async function main() {
   h += `<div class="note">${esc([r.toss, r.venue].filter(Boolean).join(" · "))}</div></div>`;
   h += '<div class="foot">Written by the app from the ball-by-ball scoring.<br>Developed by Deepak Sigroha, President S.G.C.A.<br><a href="https://deepaksigroha.github.io/recs-pavilion-live/#m=' + encodeURIComponent(id) + '">Live score page</a></div>';
   root.innerHTML = h;
+  (r.logos || []).forEach(async (lid, i) => {
+    if (!lid) return;
+    try {
+      const b = await field("teamLogos/" + encodeURIComponent(lid), "data");
+      const el = document.getElementById("lg" + i);
+      if (b && el) { const mime = b.startsWith("iVBOR") ? "png" : "jpeg"; el.innerHTML = `<img alt="" src="data:image/${mime};base64,${b}">`; }
+    } catch (e) {}
+  });
   if (r.pomName && r.pomId) {
     try {
       const b64 = await field("photos/" + encodeURIComponent(r.pomId), "data");
