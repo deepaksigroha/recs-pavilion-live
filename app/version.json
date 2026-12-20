@@ -1,6 +1,6 @@
 {
-  "versionCode": 320,
-  "versionName": "1.0.320",
+  "versionCode": 322,
+  "versionName": "1.0.322",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Super admin can now switch a match between Official and Test from Correct this match."
+  "notes": "Overs tab: tap a ball to see bowler, batter and score, balls wrap so none is cut off, over summary line. Batting balls faced grid now fills the width."
 }
