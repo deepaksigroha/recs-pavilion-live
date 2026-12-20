@@ -1,6 +1,6 @@
 {
-  "versionCode": 322,
-  "versionName": "1.0.322",
+  "versionCode": 325,
+  "versionName": "1.0.325",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Overs tab: tap a ball to see bowler, batter and score, balls wrap so none is cut off, over summary line. Batting balls faced grid now fills the width."
+  "notes": "New: newspaper-style match report for every finished match, with a shareable link. Home news cards open the report. Bilateral series table now shows NRR."
 }

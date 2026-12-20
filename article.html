@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECS Pavilion · Match report</title>
+<meta name="description" content="Match report from RECS Pavilion, the cricket app of Rajkiya Engineering College Sonbhadra.">
+<meta property="og:title" content="RECS Pavilion · Match report">
+<meta property="og:description" content="Read the full match report and scorecard.">
+<meta property="og:image" content="https://deepaksigroha.github.io/recs-pavilion-live/rec-logo.png">
+<style>
+  :root{--paper:#FBF6E9;--ink:#1F2A24;--teal:#00606F;--deep:#00404B;--blue:#1A5FA8;--gold:#B36B00;--rule:#D9CFAF;--muted:#5A645E}
+  *{box-sizing:border-box} body{margin:0;background:#E9E3D0;color:var(--ink);font-family:Roboto,system-ui,sans-serif}
+  .top{background:#00B386;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .top b{font-size:18px} .top b span{color:#FFB300}
+  .top a{background:#fff;color:#00875A;text-decoration:none;font-weight:700;font-size:13px;padding:7px 12px;border-radius:18px;white-space:nowrap}
+  .wrap{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh}
+  .event{background:var(--teal);color:#BFEFF5;font-size:12px;padding:8px 16px}
+  .pad{padding:16px}
+  .tag{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px}
+  h1{font-family:Georgia,serif;font-size:27px;line-height:1.22;font-weight:500;color:var(--deep);margin:10px 0 6px}
+  .sub{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:16px;margin:0 0 10px}
+  .dl{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 0;margin-bottom:14px}
+  .scores{display:flex;gap:10px;margin-bottom:14px}
+  .sc{flex:1;border-radius:10px;padding:10px;color:#fff} .sc small{display:block;font-size:12px;color:#D7EEF2} .sc b{font-size:22px} .sc i{display:block;font-style:normal;font-size:12px;color:#FFC94D}
+  p.body{font-family:Georgia,serif;font-size:16px;line-height:1.6;margin:0 0 11px}
+  .quote{background:#FFF1CC;border-left:4px solid #FFB300;padding:10px 12px;margin:12px 0;font-family:Georgia,serif;font-size:19px;line-height:1.35;font-weight:500;color:#7A4A00}
+  .star{display:flex;gap:14px;align-items:center;background:#E1F5EE;border-radius:12px;padding:12px;margin:12px 0}
+  .ph{width:72px;height:72px;border-radius:50%;background:#06402B;color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .star small{font-size:11px;font-weight:700;color:#085041} .star h3{margin:2px 0;font-family:Georgia,serif;font-size:19px;color:#04342C} .star div{font-size:13px;color:#0F6E56}
+  .two{display:flex;gap:10px;margin-bottom:14px} .two>div{flex:1;border-radius:10px;padding:10px;font-size:13px}
+  h2{font-family:Georgia,serif;font-size:20px;color:var(--deep);margin:18px 0 8px}
+  .card{background:#fff;border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .ch{color:#fff;font-weight:700;font-size:13px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:12px} td,th{padding:3px 0;text-align:right} th{color:var(--muted);font-weight:400}
+  td:first-child,th:first-child{text-align:left;width:46%} td small{display:block;color:var(--muted);font-size:11px}
+  .in{padding:6px 10px} .note{font-size:12px;color:var(--muted);margin:4px 0}
+  .bh{background:#EFF3F1;color:var(--deep);font-size:12px;font-weight:700;padding:6px 10px}
+  .foot{font-size:11px;color:var(--muted);padding:6px 16px 28px;text-align:center}
+  .msg{padding:40px 20px;text-align:center;color:var(--muted)}
+</style></head><body>
+<div class="top"><b>RECS <span>Pavilion</span></b><a id="open" href="#">Open in app</a></div>
+<div class="wrap" id="root"><div class="msg">Loading the match report...</div></div>
+<script>
+const BASE = "https://firestore.googleapis.com/v1/projects/recs-pavilion/databases/(default)/documents";
+const id = new URLSearchParams(location.search).get("m") || "";
+const root = document.getElementById("root");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+document.getElementById("open").href = "intent://article/" + encodeURIComponent(id) + "#Intent;scheme=reccricket;package=in.recsonbhadra.cricket;S.browser_fallback_url=" + encodeURIComponent("https://deepaksigroha.github.io/recs-pavilion-live/") + ";end";
+
+async function field(path, name) {
+  const r = await fetch(`${BASE}/${path}?mask.fieldPaths=${name}`);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const d = await r.json();
+  return d.fields && d.fields[name] ? d.fields[name].stringValue : "";
+}
+function initials(n) { return n.split(" ").filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join(""); }
+
+async function main() {
+  if (!id) { root.innerHTML = '<div class="msg">No match selected.</div>'; return; }
+  let json = "";
+  try { json = await field("matches/" + encodeURIComponent(id), "report"); } catch (e) { root.innerHTML = '<div class="msg">Could not load the report. Check your internet and try again.</div>'; return; }
+  if (!json) { root.innerHTML = '<div class="msg">This match report is not published yet. It appears once the match is finished.</div>'; return; }
+  const r = JSON.parse(json);
+  document.title = r.headline + " · RECS Pavilion";
+  let h = "";
+  if (r.event) h += `<div class="event">${esc(r.event)}</div>`;
+  h += `<div class="pad"><span class="tag">${esc(r.tag)}</span><h1>${esc(r.headline)}</h1>`;
+  if (r.sub) h += `<p class="sub">${esc(r.sub)}</p>`;
+  h += `<div class="dl">${esc(r.dateline)} &nbsp;|&nbsp; By RECS Pavilion Desk</div>`;
+  h += '<div class="scores">' + r.teams.slice(0, 2).map((t, i) => {
+    const sc = t.s.split(" ("); return `<div class="sc" style="background:${i ? "#1A5FA8" : "#00606F"}"><small>${esc(t.n)}</small><b>${esc(sc[0])}</b><i>${esc((sc[1] || "").replace(")", "").replace(" ov", " overs"))}</i></div>`;
+  }).join("") + "</div>";
+  r.paras.forEach((p, i) => { h += `<p class="body">${esc(p)}</p>`; if (i === 1 && r.quote) h += `<div class="quote">${esc(r.quote)}</div>`; });
+  if (r.pomName) h += `<div class="star"><div class="ph" id="ph">${esc(initials(r.pomName))}</div><div><small>${r.pomSuggested ? "Standout performer" : "Player of the Match"}</small><h3>${esc(r.pomName)}</h3>${r.pomTeam ? `<div>${esc(r.pomTeam)}</div>` : ""}${r.pomLine ? `<div>${esc(r.pomLine)}</div>` : ""}</div></div>`;
+  const tb = (r.topBat || "").split("|"), tw = (r.topBowl || "").split("|");
+  if (tb.length > 1 || tw.length > 1) h += '<div class="two">' + (tb.length > 1 ? `<div style="background:#E6F1FB;color:#042C53"><small>Top scorer</small><br><b>${esc(tb[0])}</b><br>${esc(tb[1])}</div>` : "") + (tw.length > 1 ? `<div style="background:#FAECE7;color:#4A1B0C"><small>Best bowler</small><br><b>${esc(tw[0])}</b><br>${esc(tw[1])}</div>` : "") + "</div>";
+  h += "<h2>Scorecard</h2>";
+  r.innings.forEach((n, k) => {
+    const top = Math.max(0, ...n.bat.map(b => b.r)), best = Math.max(0, ...n.bowl.map(b => b.w));
+    h += `<div class="card"><div class="ch" style="background:${k % 2 ? "#1A5FA8" : "#00606F"}"><span>${esc(n.team)} · ${esc(n.title)}</span><span>${esc(n.score)} (${esc(n.overs)} ov)</span></div><div class="in"><table><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>`;
+    n.bat.forEach(b => { h += `<tr><td><span style="font-weight:${b.r === top && top > 0 ? 700 : 500}">${esc(b.n)}</span><small>${esc(b.h)}</small></td><td><b>${b.r}</b></td><td>${b.b}</td><td>${b.f}</td><td>${b.s}</td><td style="color:#5A645E">${esc(b.sr)}</td></tr>`; });
+    h += `</table><div class="note">Extras (${esc(n.extras)}): ${n.extrasN}</div><div class="note"><b style="color:#1F2A24;font-size:13px">Total ${esc(n.total)}</b></div>`;
+    if (n.dnb) h += `<div class="note">Did not bat: ${esc(n.dnb)}</div>`;
+    if (n.fow) h += `<div class="note">Fall of wickets: ${esc(n.fow)}</div>`;
+    h += `</div><div class="bh">Bowling: ${esc(n.bowlTeam)}</div><div class="in"><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr>`;
+    n.bowl.forEach(b => { h += `<tr><td style="font-weight:500">${esc(b.n)}</td><td>${esc(b.o)}</td><td>${b.m}</td><td>${b.r}</td><td style="font-weight:${b.w === best && best > 0 ? 700 : 400}">${b.w}</td><td style="color:#5A645E">${esc(b.e)}</td></tr>`; });
+    h += "</table></div></div>";
+  });
+  h += `<div class="note">${esc([r.toss, r.venue].filter(Boolean).join(" · "))}</div></div>`;
+  h += '<div class="foot">Written by the app from the ball-by-ball scoring.<br>Developed by Deepak Sigroha, President S.G.C.A.<br><a href="https://deepaksigroha.github.io/recs-pavilion-live/#m=' + encodeURIComponent(id) + '">Live score page</a></div>';
+  root.innerHTML = h;
+  if (r.pomName && r.pomId) {
+    try {
+      const b64 = await field("photos/" + encodeURIComponent(r.pomId), "data");
+      if (b64) { const mime = b64.startsWith("iVBOR") ? "png" : "jpeg"; document.getElementById("ph").innerHTML = `<img alt="" src="data:image/${mime};base64,${b64}">`; }
+    } catch (e) {}
+  }
+}
+main();
+</script></body></html>
