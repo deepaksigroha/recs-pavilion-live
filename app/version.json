@@ -1,6 +1,6 @@
 {
-  "versionCode": 325,
-  "versionName": "1.0.325",
+  "versionCode": 333,
+  "versionName": "1.0.333",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "New: newspaper-style match report for every finished match, with a shareable link. Home news cards open the report. Bilateral series table now shows NRR."
+  "notes": "Match report is now more detailed (innings phases, chase, milestones, series standing) with standard newspaper styling, and uses the full width on tablets and landscape. Two-team series table shows NRR."
 }
