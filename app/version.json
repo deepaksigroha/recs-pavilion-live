@@ -1,6 +1,6 @@
 {
-  "versionCode": 339,
-  "versionName": "1.0.339",
+  "versionCode": 341,
+  "versionName": "1.0.341",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Match report: Full scorecard button on the web page and an icon in the app, player names in dismissals fixed, and a fresh WhatsApp link preview with the RECS Pavilion logo."
+  "notes": "Match report: the series standing line now shows the score as it was after that match, not the latest score."
 }
