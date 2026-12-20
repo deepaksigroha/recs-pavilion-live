@@ -1,6 +1,6 @@
 {
-  "versionCode": 341,
-  "versionName": "1.0.341",
+  "versionCode": 343,
+  "versionName": "1.0.343",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Match report: the series standing line now shows the score as it was after that match, not the latest score."
+  "notes": "Rankings: up and down arrows now show the change since the last match day, ICC style."
 }
