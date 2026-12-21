@@ -124,12 +124,12 @@ function eventRuns(b) {
   if (b.kind === "penalty") return n(b.pen);
   return 0;
 }
-function bowlerRuns(b) { return b.x === "wd" ? 1 + n(b.xr) : b.x === "nb" ? 1 + n(b.r) + n(b.xr) : (b.x === "b" || b.x === "lb") ? 0 : n(b.r); }
+function bowlerRuns(b) { return b.x === "wd" ? 1 + n(b.xr) : b.x === "nb" ? 1 + n(b.r) : (b.x === "b" || b.x === "lb") ? 0 : n(b.r); }
 function ballLabel(b) {
   const w = b.w ? "W" : "";
   switch (b.x) {
     case "wd": return n(b.xr) > 0 ? `${b.xr}wd${w}` : `wd${w}`;
-    case "nb": return `${n(b.r) + n(b.xr) > 0 ? n(b.r) + n(b.xr) : ""}nb${w}`;
+    case "nb": return `${n(b.r) > 0 ? n(b.r) : ""}nb${n(b.xr) > 0 ? "+" + b.xr + (b.nlb ? "lb" : "b") : ""}${w}`;
     case "b": return `${b.xr}b${w}`;
     case "lb": return `${b.xr}lb${w}`;
     default: return w ? (n(b.r) > 0 ? `${b.r}W` : "W") : String(n(b.r));
@@ -179,7 +179,7 @@ function summarize(m, inn) {
     }
     if (b.kind !== "ball") continue;
     const st = batter(b.s); const runs = eventRuns(b); total += runs;
-    if (b.x === "wd") ex.wd += 1 + n(b.xr); else if (b.x === "nb") ex.nb += 1 + n(b.xr); else if (b.x === "b") ex.b += n(b.xr); else if (b.x === "lb") ex.lb += n(b.xr);
+    if (b.x === "wd") ex.wd += 1 + n(b.xr); else if (b.x === "nb") { ex.nb += 1; if (b.nlb) ex.lb += n(b.xr); else ex.b += n(b.xr); } else if (b.x === "b") ex.b += n(b.xr); else if (b.x === "lb") ex.lb += n(b.xr);
     ex.pen += n(b.pen);
     if (st) { st.runs += n(b.r); if (b.x !== "wd") st.balls++; if (n(b.r) === 4 && !n(b.ot)) st.fours++; if (n(b.r) === 6 && !n(b.ot)) st.sixes++; }
     if (b.b) { const bl = bowler(b.b); bl.runs += bowlerRuns(b); if (b.x === "wd") bl.wides++; if (b.x === "nb") bl.noBalls++; if (isLegal(b)) { bl.legal++; if (bowlerRuns(b) === 0) bl.dots++; } }
