@@ -1,6 +1,6 @@
 {
-  "versionCode": 350,
-  "versionName": "1.0.350",
+  "versionCode": 352,
+  "versionName": "1.0.352",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Share any player's innings or performance as a card image, with 10 colour themes. New Download image option."
+  "notes": "Player card: 11 colour themes (Settings, super admin) and a Download image option."
 }
