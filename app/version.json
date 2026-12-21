@@ -1,6 +1,6 @@
 {
-  "versionCode": 343,
-  "versionName": "1.0.343",
+  "versionCode": 350,
+  "versionName": "1.0.350",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Rankings: up and down arrows now show the change since the last match day, ICC style."
+  "notes": "Share any player's innings or performance as a card image, with 10 colour themes. New Download image option."
 }
