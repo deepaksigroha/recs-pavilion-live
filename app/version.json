@@ -1,6 +1,6 @@
 {
-  "versionCode": 352,
-  "versionName": "1.0.352",
+  "versionCode": 360,
+  "versionName": "1.0.360",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Player card: 11 colour themes (Settings, super admin) and a Download image option."
+  "notes": "Player card: average, strike rate, economy, keeper version, colour-coded batting, bowling and fielding boxes."
 }
