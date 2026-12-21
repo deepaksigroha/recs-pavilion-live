@@ -1,6 +1,6 @@
 {
-  "versionCode": 360,
-  "versionName": "1.0.360",
+  "versionCode": 362,
+  "versionName": "1.0.362",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "Player card: average, strike rate, economy, keeper version, colour-coded batting, bowling and fielding boxes."
+  "notes": "Series table: the W/L form dots now show every match played (wraps when there are many)."
 }
