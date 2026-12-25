@@ -1,6 +1,6 @@
 {
-  "versionCode": 364,
-  "versionName": "1.0.364",
+  "versionCode": 367,
+  "versionName": "1.0.367",
   "apk": "https://deepaksigroha.github.io/recs-pavilion-live/app/RECS-Pavilion.apk",
-  "notes": "No ball with byes or leg byes: only the 1-run no-ball penalty now goes to the bowler, the rest is scored as byes or leg byes (MCC Law 18). The No ball dialog now has separate Byes and Leg byes options."
+  "notes": "New: upload fixtures from a pasted list or CSV file, fielding marks (Fld key) with safe-hands stats, road to the semi-finals under the points table, how a player gets out, toss and ground records, and add to calendar. The super admin can switch each one on or off in Feature Settings."
 }
